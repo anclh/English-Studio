@@ -8,7 +8,7 @@ Static HTML/CSS/JS review app. Open `index.html` directly; no build or backend i
 - Lessons 1–24: index phrases only; explanations and exercises were not available.
 - Lessons 25–27: source explanations, examples, Mini Drills, readings and answer keys. Exercises use answer disclosure for self-checking.
 - Lesson 28: explanations, examples and the interactive three-question Mini Drill. Its original reading passage is not included.
-- Article Dissector: a close reading of Eduardo Porter's Guardian article on AI and income inequality, featured first on the home page and linked from the main navigation. The original article is linked from the reading page.
+- Article Dissector (2 guides): close-reading guides for *The Guardian* editorial on extending human embryo research (`reading-embryo-research.html`) and Eduardo Porter's Guardian article on AI and income inequality (`reading-ai-inequality.html`), indexed on `reading.html` and linked from the home page and main navigation. Original articles are linked from each reading page.
 
 Lesson 25's recovered source differs from the earlier index. Its recovered phrases take precedence; saved “known” marks for that lesson reset once.
 
@@ -18,4 +18,4 @@ Search lessons and phrases, flip cards, mark known entries, browse collocations,
 
 ## Files
 
-`index.html` is the home page with entries to article reading and lessons (`home.js` redirects legacy lesson hashes to `lessons.html`). `lessons.html`, `styles.css`, `tokens.css`, `base.css`, `script.js` and `learner-character.png` form the 28-lesson review page. The reading page uses `reading-ai-inequality.html`, `reading.css` and `reading.js`. `theme.js` shares light/dark mode across all three pages.
+`index.html` is the home page with entries to article reading and lessons (`home.js` redirects legacy lesson hashes to `lessons.html`). `lessons.html`, `styles.css`, `tokens.css`, `base.css`, `script.js` and `learner-character.png` form the 28-lesson review page. The reading section uses `reading.html`, `reading-embryo-research.html`, `reading-ai-inequality.html`, `reading.css` and `reading.js` (draft answers are saved per article in local storage). `theme.js` shares light/dark mode across all pages.

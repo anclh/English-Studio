@@ -197,3 +197,9 @@ footer { border-top: 1px solid var(--color-rule); padding: var(--space-lg) 0 var
 .start-button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .breadcrumb { font-size: .9rem; margin-block: 12px 24px; color: var(--color-muted); }
 .breadcrumb a { color: var(--color-ink); }
+.reading-entry-list { list-style: none; padding: 0; margin: var(--space-md) 0 0; display: grid; gap: var(--space-xs); max-width: 560px; }
+.reading-entry-list a { display: block; padding: 12px 16px; border-radius: var(--radius-control); background: var(--color-surface); border: 1px solid var(--color-rule); text-decoration: none; color: var(--color-ink); transition: border-color var(--dur-micro) var(--ease-out); }
+.reading-entry-list a:hover { border-color: var(--color-accent); }
+.reading-entry-list a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.reading-entry-list span { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .06em; color: var(--color-accent); text-transform: uppercase; margin-bottom: 4px; }
+.reading-entry-list strong { display: block; font-size: .98rem; line-height: 1.35; }
