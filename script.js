@@ -754,12 +754,87 @@ const lessons = [
 const $=s=>document.querySelector(s);
 const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const markup=v=>safe(v).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/~~(.+?)~~/g,'<s>$1</s>').replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g,'<em>$1</em>').replace(/^#{1,3} (.+)$/gm,'<strong>$1</strong>');
-const state={lesson:28,index:0,flipped:false,tab:'cards',known:new Set(),search:''};
+const norm=v=>String(v??'').trim().toLowerCase().replace(/[.。]+$/,'').replace(/\s+/g,' ');
+
+const structuredDrills={
+  28:{
+    lead:'第 28 課原有 Mini Drill：可點詞庫或自行輸入，逐題即時核對。',
+    a:{prompt:'The government should ________ ________ ________ ________ online lending platforms to protect borrowers.',answer:'impose stricter regulations on',bank:['impose stricter regulations on','step up efforts to','strike a balance between','launch a targeted campaign','ensure strict compliance with']},
+    b:{prompt:'Regular inspections help ensure strict compliance (with / to) food-safety standards.',options:['with','to'],answer:'with'},
+    c:{prompt:'改錯：Banks must strike a balance among fast transactions and customer protection.',prefill:'Banks must strike a balance among fast transactions and customer protection.',answer:'Banks must strike a balance between fast transactions and customer protection.',accept:['Banks must strike a balance between fast transactions and customer protection.','strike a balance between'],note:'兩者之間用 between A and B'}
+  },
+  27:{
+    lead:'第 27 課原有 Mini Drill 及閱讀理解：可直接點選、改句並即時核對。',
+    a:{prompt:'Clicking on unverified SMS hyperlinks ________ ________ ________ ________ for banking customers.',answer:'is fraught with danger',bank:['is fraught with danger','exposes customers to the risk of','fall victim to','compound the problem','undermine public trust in']},
+    b:{prompt:'Rampant impersonation scams can undermine public trust (in / on) digital payment systems.',options:['in','on'],answer:'in'},
+    c:{prompt:'改錯：Fake government logos compound to the problem of online fraud.',prefill:'Fake government logos compound to the problem of online fraud.',answer:'Fake government logos compound the problem of online fraud.',accept:['Fake government logos compound the problem of online fraud.','compound the problem'],note:'compound 直接接賓語，唔加 to'},
+    tasks:[
+      {type:'open',q:'1. Which three Hong Kong public bodies issued scam alerts on 9 November, and what fake schemes or websites were involved?',a:'The **HKMA** (bogus bank login screens / apps), **HKICL** (a fake FPS "Buyer Online Protection" website), and the **EPD** (posters for a fabricated "Renewable Resource Recovery Incentive Scheme").'},
+      {type:'open',q:'2. According to the passage, why do counterfeit logos and fake customer-service agents compound the problem?',a:'Because they make the scams look official and harder for the public to detect.'},
+      {type:'tf',q:'3. True / False：The HKMA and the EPD sometimes ask citizens to submit banking credentials or one-time passwords through embedded SMS links.',answer:'False',a:'**False**（Authorities remind citizens never to share sensitive information via unknown links; banks and departments do not ask for passwords or one-time codes via embedded links.）'}
+    ]
+  },
+  26:{
+    lead:'第 26 課原有 Mini Drill 及閱讀理解：可直接點選、改句並即時核對。',
+    a:{prompt:'A skills gap may ________ ________ differences in access to training.',answer:'stem from',bank:['stem from','contribute to','set off a chain reaction','pave the way for','culminate in']},
+    b:{prompt:'選正確介詞：',options:['(a) contribute for a stronger workforce','(b) contribute to a stronger workforce'],answer:'(b) contribute to a stronger workforce'},
+    c:{prompt:'改錯：The programme culminated to a series of paid placements.',prefill:'The programme culminated to a series of paid placements.',answer:'The programme culminated in a series of paid placements.',accept:['The programme culminated in a series of paid placements.','culminated in'],note:'結果前面用 in'},
+    tasks:[
+      {type:'open',q:'1. What is one reason given for connecting youth development with economic needs?',a:"To link young people's development with the city's economic needs."},
+      {type:'open',q:'2. According to the passage, name two possible links in the chain reaction after a successful placement.',a:'New skills, employer contacts or further opportunities (any two).'},
+      {type:'open',q:'3. What two conditions could help more young people benefit from the measures?',a:'Fair access and clear guidance.'}
+    ]
+  },
+  25:{
+    lead:'第 25 課原有 Mini Drill 及閱讀理解：可直接點選、改句並即時核對。',
+    a:{prompt:"A well-run training scheme can ________ ________ ________ ________ young people's job prospects.",answer:'have a tangible impact on',bank:['have a tangible impact on','create a ripple effect across',"shape young people's career choices",'have long-term implications for','translate policy into tangible outcomes']},
+    b:{prompt:'選正確介詞：',options:['(a) have long-term implications to society','(b) have long-term implications for society'],answer:'(b) have long-term implications for society'},
+    c:{prompt:'改錯：A youth exchange can create a ripple effect to the wider community.',prefill:'A youth exchange can create a ripple effect to the wider community.',answer:'A youth exchange can create a ripple effect across the wider community.',accept:['A youth exchange can create a ripple effect across the wider community.','create a ripple effect across'],note:'固定用 across 講影響擴散到唔同範圍'},
+    tasks:[
+      {type:'open',q:'1. Name two policy measures mentioned in the passage.',a:'（例）The International Young Talent Exchange Base; expanded internships and training.'},
+      {type:'open',q:"2. Why might a participant's training experience affect the wider economy?",a:'Graduates may bring their new experience to local employers, spreading the effect beyond individual participants.'},
+      {type:'open',q:'3. What should be evaluated to judge whether the programmes benefit young people fairly?',a:'Who can access the programmes and whether they produce tangible outcomes for young people across Hong Kong.'}
+    ]
+  }
+};
+
+const state={
+  lesson:28,index:0,flipped:false,tab:'cards',known:new Set(),search:'',
+  quizMode:'drill',
+  drillAnswers:{a:'',b:'',c:''},
+  drillChecked:{a:null,b:null,c:null},
+  tfChoice:null,
+  readingNotes:{},
+  hideHighlights:false,
+  builder:{idx:0,picked:[],checked:null,solved:new Set()}
+};
 try { state.known=new Set(JSON.parse(localStorage.getItem('collocation-known')||'[]')); } catch {}
 // Lesson 25's recovered source uses different phrases from the former index.
 try { if (!localStorage.getItem('collocation-content-v2')) { state.known=new Set([...state.known].filter(k=>!String(k).startsWith('25-'))); localStorage.setItem('collocation-known',JSON.stringify([...state.known]));localStorage.setItem('collocation-content-v2','1'); } } catch {}
 const lesson=()=>lessons.find(x=>x.n===state.lesson);
 const key=()=>`${state.lesson}-${state.index}`;
+function resetQuizState(){
+  state.quizMode=structuredDrills[state.lesson]?'drill':'builder';
+  state.drillAnswers={a:'',b:'',c:''};
+  state.drillChecked={a:null,b:null,c:null};
+  state.tfChoice=null;
+  state.hideHighlights=false;
+  state.builder={idx:0,picked:[],checked:null,solved:new Set()};
+}
+function shuffleTokens(phrase,seed){
+  const words=phrase.trim().split(/\s+/);
+  const indexed=words.map((w,i)=>({w,i}));
+  if(indexed.length<=1)return indexed;
+  const arr=[...indexed];
+  let s=(seed*9301+49297)%233280;
+  for(let i=arr.length-1;i>0;i--){
+    s=(s*9301+49297)%233280;
+    const j=s%(i+1);
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  if(arr.every((x,i)=>x.i===i)){arr.reverse();}
+  return arr;
+}
 function setHash(){ try { history.replaceState(null,'',`#lesson-${state.lesson}/${state.tab}`); } catch {} }
 function renderNav(){
   const q=state.search.trim().toLowerCase();
@@ -784,31 +859,180 @@ function renderCard(){
   $('#mark-card').textContent=state.known.has(key())?'取消已識':'標記已識';
 }
 function renderList(){ $('#phrase-list').innerHTML=lesson().items.map((x,i)=>`<li><span class="list-index">${i+1}</span><div><strong>${safe(x.p)}</strong>${x.m?`<p>${safe(x.m)}</p>${x.w?`<p>${markup(x.w)}</p>`:''}<details><summary>例句與用法</summary><div class="details-body"><p>${safe(x.f)}</p><blockquote>${markup(x.s)}</blockquote><p>常見錯誤：${markup(x.e)}</p></div></details>`:''}</div></li>`).join(''); }
+
+function renderDrillMode(drill){
+  const x=lesson();
+  const score=['a','b','c'].filter(k=>state.drillChecked[k]===true).length;
+  const readingPassage=x.reading?x.reading.split('\n\n**Passage tasks**')[0]:'';
+  const aOk=state.drillChecked.a;
+  const bOk=state.drillChecked.b;
+  const cOk=state.drillChecked.c;
+  const readingHtml=readingPassage&&drill.tasks?`
+    <h3 class="quiz-section-title">Reading & Passage Tasks</h3>
+    <div class="quiz-card">
+      <div class="quiz-card-head">
+        <span class="quiz-tag">原有短文</span>
+        <button type="button" class="ghost-btn" data-action="toggle-highlights">${state.hideHighlights?'顯示搭配標記':'隱藏搭配標記（自測）'}</button>
+      </div>
+      <div class="reading-box ${state.hideHighlights?'hide-highlights':''}">${markup(readingPassage)}</div>
+      ${drill.tasks.map((t,i)=>t.type==='tf'?`
+        <div class="task-item">
+          <p class="quiz-prompt">${safe(t.q)}</p>
+          <div class="choice-grid">
+            ${['True','False'].map(opt=>{
+              const picked=state.tfChoice===opt;
+              const cls=picked?(opt===t.answer?'is-correct':'is-wrong'):'';
+              return `<button type="button" class="choice-pill ${cls}" data-action="tf-choice" data-val="${opt}" aria-pressed="${picked}">${opt}</button>`;
+            }).join('')}
+          </div>
+          ${state.tfChoice?`<p class="feedback" data-ok="${state.tfChoice===t.answer}">${state.tfChoice===t.answer?'答啱咗！':'再睇睇：'} ${markup(t.a)}</p>`:''}
+        </div>
+      `:`
+        <div class="task-item">
+          <label class="quiz-prompt" for="task-note-${i}">${safe(t.q)}</label>
+          <textarea id="task-note-${i}" data-note-index="${i}" class="quiz-textarea" placeholder="先寫低你嘅重點，再展開參考答案核對（只留喺本頁）">${safe(state.readingNotes[x.n]?.[i])}</textarea>
+          <details class="source-answers"><summary>查看參考答案</summary><div class="task-answer">${markup(t.a)}</div></details>
+        </div>
+      `).join('')}
+    </div>
+  `:'';
+
+  return `
+    <div class="quiz-mode-bar">
+      <div class="quiz-subtabs" role="group" aria-label="練習模式">
+        <button type="button" class="quiz-subtab" data-quiz-mode="drill" aria-pressed="true">原有練習 (Mini Drill${drill.tasks?' + 閱讀':''})</button>
+        <button type="button" class="quiz-subtab" data-quiz-mode="builder" aria-pressed="false">搭配重組 (5 題)</button>
+      </div>
+      <span class="quiz-score-pill" aria-live="polite">Mini Drill：${score} / 3 題答啱</span>
+    </div>
+    <p class="quiz-lead">${safe(drill.lead)}</p>
+
+    <div class="quiz-card">
+      <div class="quiz-card-head">
+        <span class="quiz-tag"><span class="quiz-badge">A</span> 填空題</span>
+        <button type="button" class="ghost-btn" data-action="hint-a">提示</button>
+      </div>
+      <label class="quiz-prompt" for="answer-a">${safe(drill.a.prompt)}</label>
+      <div class="quiz-input-row">
+        <input id="answer-a" type="text" value="${safe(state.drillAnswers.a)}" autocomplete="off" placeholder="輸入搭配，或直接點下面詞卡填入">
+        <button type="button" class="secondary" data-action="check-one" data-q="a">核對</button>
+      </div>
+      <div class="chip-bank" aria-label="本課搭配詞庫">
+        ${drill.a.bank.map(p=>`<button type="button" class="chip-btn" data-action="fill-a" data-val="${safe(p)}">${safe(p)}</button>`).join('')}
+      </div>
+      <p class="feedback" id="feedback-a" aria-live="polite" ${aOk!==null?`data-ok="${aOk}"`:''}>${aOk===true?'答啱咗！':aOk===false?`參考答案：${safe(drill.a.answer)}`:''}</p>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-card-head">
+        <span class="quiz-tag"><span class="quiz-badge">B</span> 選擇題（一點即核對）</span>
+      </div>
+      <p class="quiz-prompt">${safe(drill.b.prompt)}</p>
+      <div class="choice-grid">
+        ${drill.b.options.map(opt=>{
+          const picked=state.drillAnswers.b===opt;
+          const cls=picked&&bOk!==null?(bOk?'is-correct':'is-wrong'):'';
+          return `<button type="button" class="choice-pill ${cls}" data-action="pick-b" data-val="${safe(opt)}" aria-pressed="${picked}">${safe(opt)}</button>`;
+        }).join('')}
+      </div>
+      <p class="feedback" id="feedback-b" aria-live="polite" ${bOk!==null?`data-ok="${bOk}"`:''}>${bOk===true?'答啱咗！':bOk===false?`正確答案：${safe(drill.b.answer)}`:''}</p>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-card-head">
+        <span class="quiz-tag"><span class="quiz-badge">C</span> 改錯題</span>
+        <button type="button" class="ghost-btn" data-action="copy-c">填入原句再改</button>
+      </div>
+      <label class="quiz-prompt" for="answer-c">${safe(drill.c.prompt)}</label>
+      <div class="quiz-input-row">
+        <input id="answer-c" type="text" value="${safe(state.drillAnswers.c)}" autocomplete="off" placeholder="輸入修正後句子（或正確搭配）">
+        <button type="button" class="secondary" data-action="check-one" data-q="c">核對</button>
+      </div>
+      <p class="feedback" id="feedback-c" aria-live="polite" ${cOk!==null?`data-ok="${cOk}"`:''}>${cOk===true?`答啱咗！${drill.c.note?'（'+safe(drill.c.note)+'）':''}`:cOk===false?`參考答案：${safe(drill.c.answer)}${drill.c.note?'（'+safe(drill.c.note)+'）':''}`:''}</p>
+    </div>
+
+    <div class="quiz-actions">
+      <button type="button" class="primary" data-action="check-all">全部核對</button>
+      <button type="button" class="secondary" data-action="reset-drill">重新作答</button>
+    </div>
+    ${readingHtml}
+  `;
+}
+
+function renderBuilderMode(){
+  const x=lesson();
+  const hasDrill=Boolean(structuredDrills[x.n]);
+  const item=x.items[state.builder.idx];
+  const tokens=shuffleTokens(item.p,x.n*17+state.builder.idx*31);
+  const pickedSet=new Set(state.builder.picked);
+  const slotClass=state.builder.checked===true?'is-correct':state.builder.checked===false?'is-wrong':'';
+  return `
+    <div class="quiz-mode-bar">
+      ${hasDrill?`<div class="quiz-subtabs" role="group" aria-label="練習模式">
+        <button type="button" class="quiz-subtab" data-quiz-mode="drill" aria-pressed="false">原有練習</button>
+        <button type="button" class="quiz-subtab" data-quiz-mode="builder" aria-pressed="true">搭配重組 (5 題)</button>
+      </div>`:`<span class="quiz-tag">搭配重組練習 · 按本課原有搭配自動出題</span>`}
+      <span class="quiz-score-pill" aria-live="polite">已砌啱：${state.builder.solved.size} / ${x.items.length}</span>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-card-head">
+        <span class="quiz-tag"><span class="quiz-badge">${state.builder.idx+1}</span> 第 ${state.builder.idx+1} / ${x.items.length} 題</span>
+        <button type="button" class="ghost-btn" data-action="builder-hint">提示下一字</button>
+      </div>
+      <p class="quiz-prompt">${item.m?`中文意思：${safe(item.m)}`:`點擊詞卡，排出第 ${x.n} 課（${safe(x.title)}）嘅正確英文搭配：`}</p>
+      <div class="builder-slot ${slotClass}" aria-label="已選詞卡">
+        ${state.builder.picked.length?state.builder.picked.map((origIdx,pos)=>{
+          const tok=tokens.find(t=>t.i===origIdx);
+          return `<button type="button" class="chip-btn is-placed" data-action="builder-remove" data-pos="${pos}">${safe(tok?tok.w:'')}</button>`;
+        }).join(''):'<span class="builder-placeholder">點下面嘅詞卡，順次序砌出搭配…</span>'}
+      </div>
+      <div class="chip-bank" aria-label="可選詞卡">
+        ${tokens.map(t=>`<button type="button" class="chip-btn ${pickedSet.has(t.i)?'is-used':''}" data-action="builder-pick" data-orig="${t.i}" ${pickedSet.has(t.i)?'disabled':''}>${safe(t.w)}</button>`).join('')}
+      </div>
+      <p class="feedback" aria-live="polite" ${state.builder.checked!==null?`data-ok="${state.builder.checked}"`:''}>${state.builder.checked===true?`答啱咗！${safe(item.p)}`:state.builder.checked===false?`未完全啱，再調整次序或按「提示下一字」。`:''}</p>
+      <div class="quiz-actions">
+        <button type="button" class="primary" data-action="builder-check" ${!state.builder.picked.length?'disabled':''}>核對</button>
+        <button type="button" class="secondary" data-action="builder-clear">清除</button>
+        <button type="button" class="secondary" data-action="builder-next">${state.builder.idx<x.items.length-1?'下一題 →':'返回第 1 題'}</button>
+      </div>
+    </div>
+  `;
+}
+
 function renderQuiz(){
   const el=$('#quiz-content');
-  if(lesson().drill){
-    const x=lesson();
-    el.innerHTML='<p class="quiz-lead">原有課堂練習 · 自行作答後展開答案核對</p><h3>Mini Drill</h3><div class="source-text">'+markup(x.drill)+'</div>'+(x.reading?'<h3>Reading & Tasks</h3><div class="source-text">'+markup(x.reading)+'</div>':'')+'<details class="source-answers"><summary>查看原有答案 / Answer key</summary><div class="source-text">'+markup(x.answers)+'</div></details>';
+  const drill=structuredDrills[lesson().n];
+  if(drill&&state.quizMode==='drill'){
+    el.innerHTML=renderDrillMode(drill);
     return;
   }
-  if(!lesson().full){ el.innerHTML='<div class="empty-state"><h3>呢課未有練習題</h3><p>目前只有原有搭配清單。可以先用翻卡溫習。</p><button type="button" id="back-to-cards" class="primary">返回翻卡</button></div>'; return; }
-  el.innerHTML=`<p class="quiz-lead">第 28 課原有 Mini Drill：填答案，再逐題核對。</p><form id="quiz-form" novalidate>
-  <div class="question"><label for="answer-a"><b>A</b> The government should ________ ________ ________ ________ online lending platforms to protect borrowers.</label><input id="answer-a" name="a" autocomplete="off" placeholder="填入搭配"><p class="feedback" id="feedback-a" aria-live="polite"></p></div>
-  <div class="question"><label for="answer-b"><b>B</b> Regular inspections help ensure strict compliance (with / to) food-safety standards.</label><select id="answer-b" name="b"><option value="">揀介詞</option><option value="with">with</option><option value="to">to</option></select><p class="feedback" id="feedback-b" aria-live="polite"></p></div>
-  <div class="question"><label for="answer-c"><b>C</b> 改錯：Banks must strike a balance among fast transactions and customer protection.</label><input id="answer-c" name="c" autocomplete="off" placeholder="輸入修正後句子"><p class="feedback" id="feedback-c" aria-live="polite"></p></div>
-  <button type="submit" class="primary">核對答案</button> <button type="reset" class="secondary">重新作答</button><p class="quiz-result" id="quiz-result" aria-live="polite"></p></form>`;
+  el.innerHTML=renderBuilderMode();
 }
+
+function checkDrillQuestion(q){
+  const drill=structuredDrills[lesson().n];
+  if(!drill)return;
+  if(q==='a'){
+    state.drillChecked.a=norm(state.drillAnswers.a)===norm(drill.a.answer);
+  }else if(q==='b'){
+    state.drillChecked.b=norm(state.drillAnswers.b)===norm(drill.b.answer);
+  }else if(q==='c'){
+    const val=norm(state.drillAnswers.c);
+    state.drillChecked.c=drill.c.accept.some(ans=>val===norm(ans));
+  }
+}
+
 function render(updateHash = true){
   renderNav(); renderProgress(); const x=lesson();
   $('#lesson-meta').textContent=`Lesson ${x.n} / ${x.date}`;
   $('#lesson-title').textContent=x.title;
-  $('#data-note').textContent=x.full?'有解釋與練習':'只有搭配清單';
+  $('#data-note').textContent=x.full?'有解釋與練習':'搭配清單 · 可做重組練習';
   ['cards','list','quiz'].forEach(t=>{$(`#panel-${t}`).hidden=t!==state.tab; $(`#tab-${t}`).setAttribute('aria-selected',t===state.tab?'true':'false');});
   renderCard(); renderList(); renderQuiz();
   if (updateHash) setHash();
 }
 function goCard(delta){state.index=(state.index+delta+lesson().items.length)%lesson().items.length;state.flipped=false;renderCard();}
-$('#lesson-nav').addEventListener('click',e=>{const b=e.target.closest('[data-lesson]');if(!b)return;state.lesson=Number(b.dataset.lesson);state.index=0;state.flipped=false;render();$('#review').scrollIntoView({behavior:'smooth',block:'start'});});
+$('#lesson-nav').addEventListener('click',e=>{const b=e.target.closest('[data-lesson]');if(!b)return;state.lesson=Number(b.dataset.lesson);state.index=0;state.flipped=false;resetQuizState();render();$('#review').scrollIntoView({behavior:'smooth',block:'start'});});
 document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{state.tab=b.id.slice(4);render();}));
 $('#flashcard').addEventListener('click',()=>{if(!lesson().items[state.index].m)return;state.flipped=!state.flipped;renderCard();});
 $('#prev-card').addEventListener('click',()=>goCard(-1));
@@ -817,19 +1041,88 @@ $('#mark-card').addEventListener('click',()=>{state.known.has(key())?state.known
 $('#lesson-search').addEventListener('input',e=>{state.search=e.target.value;renderNav();});
 $('#start-review').addEventListener('click',()=>$('#lessons').scrollIntoView({behavior:'smooth'}));
 $('.mobile-dock').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const go=b.dataset.go;if(go==='quiz'){state.tab='quiz';render();$('#review').scrollIntoView({behavior:'smooth'});}else if(go==='review'){state.tab='cards';render();$('#review').scrollIntoView({behavior:'smooth'});}else $(`#${go}`).scrollIntoView({behavior:'smooth'});});
-$('#panel-quiz').addEventListener('click',e=>{if(e.target.id==='back-to-cards'){state.tab='cards';render();}});
-$('#panel-quiz').addEventListener('submit',e=>{
-  e.preventDefault();const form=e.target;
-  const norm=v=>v.trim().toLowerCase().replace(/[.。]+$/,'').replace(/\s+/g,' ');
-  const answers={a:'impose stricter regulations on',b:'with',c:'Banks must strike a balance between fast transactions and customer protection.'};
-  let score=0;
-  for(const id of ['a','b','c']){const right=norm(form.elements[id].value)===norm(answers[id]);score+=Number(right);const f=$(`#feedback-${id}`);f.textContent=right?'答啱咗':`參考答案：${answers[id]}`;f.dataset.ok=String(right);}
-  $('#quiz-result').textContent=`答啱 ${score} / 3 題`;
+$('#panel-quiz').addEventListener('input',e=>{
+  const noteIndex=e.target.dataset.noteIndex;
+  if(noteIndex!==undefined){
+    const notes=state.readingNotes[state.lesson]??=[];
+    notes[noteIndex]=e.target.value;
+    return;
+  }
+
+  const q=e.target.id==='answer-a'?'a':e.target.id==='answer-c'?'c':null;
+  if(!q)return;
+  state.drillAnswers[q]=e.target.value;
+  if(state.drillChecked[q]===null)return;
+  state.drillChecked[q]=null;
+  const feedback=$('#feedback-'+q);
+  feedback.textContent='';
+  delete feedback.dataset.ok;
+  const score=Object.values(state.drillChecked).filter(ok=>ok===true).length;
+  $('.quiz-score-pill').textContent=`Mini Drill：${score} / 3 題答啱`;
 });
-$('#panel-quiz').addEventListener('reset',()=>{setTimeout(()=>{for(const id of ['a','b','c'])$(`#feedback-${id}`).textContent='';$('#quiz-result').textContent='';},0);});
+$('#panel-quiz').addEventListener('keydown',e=>{
+  const id=e.target.id;
+  if(e.key==='Enter'&&!e.isComposing&&(id==='answer-a'||id==='answer-c')){
+    e.preventDefault();
+    checkDrillQuestion(id.slice(-1));
+    renderQuiz();
+    $('#'+id).focus();
+  }
+});
+$('#panel-quiz').addEventListener('click',e=>{
+  const modeBtn=e.target.closest('[data-quiz-mode]');
+  if(modeBtn){state.quizMode=modeBtn.dataset.quizMode;renderQuiz();return;}
+  const btn=e.target.closest('[data-action]');
+  if(!btn)return;
+  const act=btn.dataset.action;
+  const drill=structuredDrills[lesson().n];
+  if(act==='fill-a'){state.drillAnswers.a=btn.dataset.val;checkDrillQuestion('a');renderQuiz();}
+  else if(act==='hint-a'&&drill){
+    const words=drill.a.answer.split(' ');
+    state.drillAnswers.a=words.slice(0,Math.max(1,Math.ceil(words.length/2))).join(' ')+' ';
+    state.drillChecked.a=null;renderQuiz();
+    const inp=$('#answer-a');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}
+  }
+  else if(act==='pick-b'){state.drillAnswers.b=btn.dataset.val;checkDrillQuestion('b');renderQuiz();}
+  else if(act==='copy-c'&&drill){state.drillAnswers.c=drill.c.prefill;state.drillChecked.c=null;renderQuiz();$('#answer-c')?.focus();}
+  else if(act==='check-one'){checkDrillQuestion(btn.dataset.q);renderQuiz();}
+  else if(act==='check-all'){['a','b','c'].forEach(checkDrillQuestion);renderQuiz();}
+  else if(act==='reset-drill'){state.drillAnswers={a:'',b:'',c:''};state.drillChecked={a:null,b:null,c:null};state.tfChoice=null;renderQuiz();}
+  else if(act==='toggle-highlights'){state.hideHighlights=!state.hideHighlights;renderQuiz();}
+  else if(act==='tf-choice'){state.tfChoice=btn.dataset.val;renderQuiz();}
+  else if(act==='builder-pick'){state.builder.picked.push(Number(btn.dataset.orig));state.builder.checked=null;renderQuiz();}
+  else if(act==='builder-remove'){state.builder.picked.splice(Number(btn.dataset.pos),1);state.builder.checked=null;renderQuiz();}
+  else if(act==='builder-clear'){state.builder.picked=[];state.builder.checked=null;renderQuiz();}
+  else if(act==='builder-hint'){
+    const words=lesson().items[state.builder.idx].p.trim().split(/\s+/);
+    let nextPos=0;
+    while(nextPos<state.builder.picked.length&&state.builder.picked[nextPos]===nextPos)nextPos++;
+    if(nextPos<words.length){
+      state.builder.picked=state.builder.picked.slice(0,nextPos);
+      state.builder.picked.push(nextPos);
+      state.builder.checked=null;
+      renderQuiz();
+    }
+  }
+  else if(act==='builder-check'){
+    const item=lesson().items[state.builder.idx];
+    const words=item.p.trim().split(/\s+/);
+    const built=state.builder.picked.map(i=>words[i]).join(' ');
+    const ok=norm(built)===norm(item.p);
+    state.builder.checked=ok;
+    if(ok)state.builder.solved.add(state.builder.idx);
+    renderQuiz();
+  }
+  else if(act==='builder-next'){
+    state.builder.idx=(state.builder.idx+1)%lesson().items.length;
+    state.builder.picked=[];state.builder.checked=null;
+    renderQuiz();
+  }
+});
 document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)||state.tab!=='cards')return;if(e.key==='ArrowLeft'){goCard(-1);}if(e.key==='ArrowRight'){goCard(1);}if(e.code==='Space'&&document.activeElement===document.body){e.preventDefault();$('#flashcard').click();}});
 const match=location.hash.match(/^#lesson-(\d+)\/(cards|list|quiz)$/);if(match&&lessons.some(x=>x.n===Number(match[1]))){state.lesson=Number(match[1]);state.tab=match[2];}
 const preserveAnchor=location.hash==='#lessons'||location.hash==='#review';
+resetQuizState();
 render(!preserveAnchor);
 if(globalThis.mausbot?.state){
   Promise.all([mausbot.state.get('collocation-known'),mausbot.state.get('collocation-content-v2')]).then(([known,version])=>{
