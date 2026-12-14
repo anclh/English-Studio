@@ -19,6 +19,7 @@
   --color-coral: oklch(67% 0.16 25); --color-olive: oklch(61% 0.09 109); --color-teal: oklch(48% 0.1 183);
   --color-on-card: oklch(99% 0.003 90); --color-grid: oklch(88% 0.012 100);
   --color-on-yellow: oklch(18% 0.008 60);
+  --color-card-violet: oklch(49% 0.18 276); --color-card-teal: oklch(43% 0.1 183); --color-card-rose: oklch(47% 0.15 25); --color-card-olive: oklch(39% 0.09 118); --color-card-blue: oklch(43% 0.12 235);
   --color-accent-ink: oklch(99% 0.003 90); --color-focus: oklch(49% 0.18 276);
   --font-display: "Jost", "Futura", sans-serif; --font-body: "Karla", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "JetBrains Mono", ui-monospace, monospace;

@@ -1,4 +1,4 @@
-# Collocation Studio
+# English Studio
 
 Static HTML/CSS/JS review app. Open `index.html` directly; no build or backend is required.
 
@@ -8,13 +8,13 @@ Static HTML/CSS/JS review app. Open `index.html` directly; no build or backend i
 - Lessons 1–24: index phrases only; explanations and exercises were not available.
 - Lessons 25–27: source explanations, examples, Mini Drills, readings and answer keys. Exercises use answer disclosure for self-checking.
 - Lesson 28: explanations, examples and the interactive three-question Mini Drill. Its original reading passage is not included.
-- Article Dissector: a close reading of Eduardo Porter's Guardian article on AI and income inequality, linked from the home page. The original article is linked from the reading page.
+- Article Dissector: a close reading of Eduardo Porter's Guardian article on AI and income inequality, featured first on the home page and linked from the main navigation. The original article is linked from the reading page.
 
 Lesson 25's recovered source differs from the earlier index. Its recovered phrases take precedence; saved “known” marks for that lesson reset once.
 
 ## Interface
 
-Search lessons and phrases, flip cards, mark known entries, browse collocations, reveal source answers, and switch light/dark mode. Progress counts lesson entries. Known marks, theme choice and article answer drafts are saved in this browser's local storage. The app includes an original learner illustration and a mobile layout. Google Fonts are optional; system fallbacks are defined.
+Search lessons and phrases, flip cards, mark known entries, browse collocations, reveal source answers, and switch light/dark mode. Lesson cards cycle through five colours by lesson number and retain their colour in filtered results. Progress counts lesson entries. Known marks, theme choice and article answer drafts are saved in this browser's local storage. The app includes an original learner illustration and a mobile layout. Google Fonts are optional; system fallbacks are defined.
 
 ## Files
 

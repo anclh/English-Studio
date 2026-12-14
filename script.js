@@ -764,7 +764,7 @@ function setHash(){ try { history.replaceState(null,'',`#lesson-${state.lesson}/
 function renderNav(){
   const q=state.search.trim().toLowerCase();
   const shown=lessons.filter(x=>!q||x.title.toLowerCase().includes(q)||String(x.n).includes(q)||x.items.some(y=>y.p.toLowerCase().includes(q)));
-  $('#lesson-nav').innerHTML=shown.map(x=>`<button type="button" class="lesson-option lesson-${x.n} ${x.n===state.lesson?'active':''}" data-lesson="${x.n}" ${x.n===state.lesson?'aria-current="page"':''}><span>Lesson ${x.n}</span><strong>${safe(x.title)}</strong><small>${x.full?'有例句與練習':'搭配清單'}</small><span class="lesson-arrow" aria-hidden="true">↗</span></button>`).join('');
+  $('#lesson-nav').innerHTML=shown.map(x=>`<button type="button" class="lesson-option tone-${x.n%5} ${x.n===state.lesson?'active':''}" data-lesson="${x.n}" ${x.n===state.lesson?'aria-current="page"':''}><span>Lesson ${x.n}</span><strong>${safe(x.title)}</strong><small>${x.full?'有例句與練習':'搭配清單'}</small><span class="lesson-arrow" aria-hidden="true">↗</span></button>`).join('');
   $('#search-status').textContent=q?shown.length?`搵到 ${shown.length} 課`:'搵唔到相符課堂或搭配。試其他字詞。':'';
 }
 function renderProgress(){
@@ -798,13 +798,14 @@ function renderQuiz(){
   <div class="question"><label for="answer-c"><b>C</b> 改錯：Banks must strike a balance among fast transactions and customer protection.</label><input id="answer-c" name="c" autocomplete="off" placeholder="輸入修正後句子"><p class="feedback" id="feedback-c" aria-live="polite"></p></div>
   <button type="submit" class="primary">核對答案</button> <button type="reset" class="secondary">重新作答</button><p class="quiz-result" id="quiz-result" aria-live="polite"></p></form>`;
 }
-function render(){
+function render(updateHash = true){
   renderNav(); renderProgress(); const x=lesson();
   $('#lesson-meta').textContent=`Lesson ${x.n} / ${x.date}`;
   $('#lesson-title').textContent=x.title;
   $('#data-note').textContent=x.full?'有解釋與練習':'只有搭配清單';
   ['cards','list','quiz'].forEach(t=>{$(`#panel-${t}`).hidden=t!==state.tab; $(`#tab-${t}`).setAttribute('aria-selected',t===state.tab?'true':'false');});
-  renderCard(); renderList(); renderQuiz(); setHash();
+  renderCard(); renderList(); renderQuiz();
+  if (updateHash) setHash();
 }
 function goCard(delta){state.index=(state.index+delta+lesson().items.length)%lesson().items.length;state.flipped=false;renderCard();}
 $('#lesson-nav').addEventListener('click',e=>{const b=e.target.closest('[data-lesson]');if(!b)return;state.lesson=Number(b.dataset.lesson);state.index=0;state.flipped=false;render();$('#review').scrollIntoView({behavior:'smooth',block:'start'});});
@@ -830,12 +831,12 @@ $('#theme-toggle').addEventListener('click',()=>{const dark=document.documentEle
 document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)||state.tab!=='cards')return;if(e.key==='ArrowLeft'){goCard(-1);}if(e.key==='ArrowRight'){goCard(1);}if(e.code==='Space'&&document.activeElement===document.body){e.preventDefault();$('#flashcard').click();}});
 try{if(localStorage.getItem('collocation-theme')==='dark'){$('#theme-toggle').click();}}catch{}
 const match=location.hash.match(/^#lesson-(\d+)\/(cards|list|quiz)$/);if(match&&lessons.some(x=>x.n===Number(match[1]))){state.lesson=Number(match[1]);state.tab=match[2];}
-render();
+render(location.hash !== '#lessons');
 if(globalThis.mausbot?.state){
   Promise.all([mausbot.state.get('collocation-known'),mausbot.state.get('collocation-theme'),mausbot.state.get('collocation-content-v2')]).then(([known,theme,version])=>{
     if(Array.isArray(known))state.known=new Set(known.filter(k=>version===1||!String(k).startsWith('25-')));
     if(version!==1){mausbot.state.set('collocation-known',[...state.known]).catch(()=>{});mausbot.state.set('collocation-content-v2',1).catch(()=>{});}
     if(theme==='dark'&&document.documentElement.dataset.theme!=='dark')$('#theme-toggle').click();
-    render();
+    render(location.hash !== '#lessons');
   }).catch(()=>{});
 }
