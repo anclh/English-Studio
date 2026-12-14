@@ -827,16 +827,14 @@ $('#panel-quiz').addEventListener('submit',e=>{
   $('#quiz-result').textContent=`答啱 ${score} / 3 題`;
 });
 $('#panel-quiz').addEventListener('reset',()=>{setTimeout(()=>{for(const id of ['a','b','c'])$(`#feedback-${id}`).textContent='';$('#quiz-result').textContent='';},0);});
-$('#theme-toggle').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('#theme-toggle').textContent=dark?'淺色模式':'深色模式';$('#theme-toggle').setAttribute('aria-label',`切換${dark?'淺色':'深色'}模式`);try{localStorage.setItem('collocation-theme',dark?'dark':'light');}catch{}globalThis.mausbot?.state?.set('collocation-theme',dark?'dark':'light').catch(()=>{});});
 document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)||state.tab!=='cards')return;if(e.key==='ArrowLeft'){goCard(-1);}if(e.key==='ArrowRight'){goCard(1);}if(e.code==='Space'&&document.activeElement===document.body){e.preventDefault();$('#flashcard').click();}});
-try{if(localStorage.getItem('collocation-theme')==='dark'){$('#theme-toggle').click();}}catch{}
 const match=location.hash.match(/^#lesson-(\d+)\/(cards|list|quiz)$/);if(match&&lessons.some(x=>x.n===Number(match[1]))){state.lesson=Number(match[1]);state.tab=match[2];}
-render(location.hash !== '#lessons');
+const preserveAnchor=location.hash==='#lessons'||location.hash==='#review';
+render(!preserveAnchor);
 if(globalThis.mausbot?.state){
-  Promise.all([mausbot.state.get('collocation-known'),mausbot.state.get('collocation-theme'),mausbot.state.get('collocation-content-v2')]).then(([known,theme,version])=>{
+  Promise.all([mausbot.state.get('collocation-known'),mausbot.state.get('collocation-content-v2')]).then(([known,version])=>{
     if(Array.isArray(known))state.known=new Set(known.filter(k=>version===1||!String(k).startsWith('25-')));
     if(version!==1){mausbot.state.set('collocation-known',[...state.known]).catch(()=>{});mausbot.state.set('collocation-content-v2',1).catch(()=>{});}
-    if(theme==='dark'&&document.documentElement.dataset.theme!=='dark')$('#theme-toggle').click();
-    render(location.hash !== '#lessons');
+    render(!preserveAnchor);
   }).catch(()=>{});
 }

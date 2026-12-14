@@ -18,4 +18,4 @@ Search lessons and phrases, flip cards, mark known entries, browse collocations,
 
 ## Files
 
-`index.html`, `styles.css`, `tokens.css`, `base.css`, `script.js` and `learner-character.png` form the lesson app. The reading page uses `reading-ai-inequality.html`, `reading.css` and `reading.js`.
+`index.html` is the home page with entries to article reading and lessons (`home.js` redirects legacy lesson hashes to `lessons.html`). `lessons.html`, `styles.css`, `tokens.css`, `base.css`, `script.js` and `learner-character.png` form the 28-lesson review page. The reading page uses `reading-ai-inequality.html`, `reading.css` and `reading.js`. `theme.js` shares light/dark mode across all three pages.

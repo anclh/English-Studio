@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ded4c3">
+  <title>搭配課堂 · English Studio</title>
+  <meta name="description" content="重溫 Collocation-bank 第 1–28 課，共 140 個課堂搭配項目。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&amp;family=Karla:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="English Studio 首頁"><span class="brand-mark" aria-hidden="true">E</span>English<span>Studio</span></a>
+      <nav class="primary-nav" aria-label="主要頁面"><a href="index.html">首頁</a><a href="reading-ai-inequality.html">文章精讀</a><a href="lessons.html" aria-current="page">搭配課堂</a></nav>
+      <button class="mode-button" id="theme-toggle" type="button" aria-label="切換深色模式">深色模式</button>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="位置"><a href="index.html">首頁</a><span aria-hidden="true"> / </span><span>搭配課堂</span></nav>
+      <div class="intro" id="home">
+        <div>
+          <p class="intro-note">IELTS / essay English · 28 課</p>
+          <h1>每日五個，<br><span>用得出<br class="mobile-only">先算識。</span></h1>
+          <p class="intro-copy">揀一課重溫搭配；第 25–28 課有解釋同原有練習。</p>
+          <button type="button" class="start-button" id="start-review">開始溫習 <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="hero-art"><span class="hero-ring" aria-hidden="true"></span><img src="learner-character.png" alt="原創插畫：拿住溫習卡嘅學習者"><svg class="hero-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 60 30 84 18 70 42 96 50 70 58 84 82 60 70 50 95 40 70 16 82 30 58 4 50 30 42 16 18 40 30Z"/></svg></div>
+      </div>
+
+      <section class="progress-hub" aria-label="溫習進度">
+        <div class="progress-copy"><p>你嘅溫習進度</p><strong><span id="known-count">0</span><span class="progress-total"> / 140 個課堂搭配項目已識</span></strong></div>
+        <div class="progress-track" id="progress-track" aria-label="已識搭配進度"></div>
+        <svg class="progress-sticker" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 60 30 84 18 70 42 96 50 70 58 84 82 60 70 50 95 40 70 16 82 30 58 4 50 30 42 16 18 40 30Z"/></svg>
+      </section>
+
+      <div class="explore-heading" id="lessons"><div><p>揀課堂</p><h2>28 課，逐張溫習。</h2></div><label class="search-wrap"><span class="visually-hidden">搜尋課堂或搭配</span><input type="search" id="lesson-search" placeholder="搜尋課堂或搭配" autocomplete="off"></label></div>
+      <p class="search-status" id="search-status" aria-live="polite"></p>
+
+      <section class="workspace" aria-label="溫習工作枱">
+        <nav class="lesson-nav" aria-label="揀課堂" id="lesson-nav"></nav>
+        <div class="lesson-main" id="review">
+          <div class="lesson-heading">
+            <div><p class="section-note" id="lesson-meta"></p><h2 id="lesson-title"></h2></div>
+            <span class="data-note" id="data-note"></span>
+          </div>
+          <div class="view-tabs" role="tablist" aria-label="溫習模式">
+            <button type="button" role="tab" id="tab-cards" aria-controls="panel-cards" aria-selected="true">翻卡溫習</button>
+            <button type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="false">全部搭配</button>
+            <button type="button" role="tab" id="tab-quiz" aria-controls="panel-quiz" aria-selected="false">小練習</button>
+          </div>
+          <section id="panel-cards" role="tabpanel" aria-labelledby="tab-cards">
+            <div class="card-top"><span id="card-count"></span><span id="card-status"></span></div>
+            <button id="flashcard" class="flashcard" type="button" aria-label="翻開卡片">
+              <span class="flashcard-face" id="card-front"></span>
+              <span class="flashcard-hint" id="card-hint">按一下睇解釋</span>
+            </button>
+            <div class="card-actions">
+              <button type="button" id="prev-card" class="secondary">上一張</button>
+              <button type="button" id="mark-card" class="mark">標記已識</button>
+              <button type="button" id="next-card" class="primary">下一張</button>
+            </div>
+            <p class="tip">鍵盤：← → 換卡，Space 翻卡</p>
+          </section>
+          <section id="panel-list" role="tabpanel" aria-labelledby="tab-list" hidden>
+            <ol id="phrase-list" class="phrase-list"></ol>
+          </section>
+          <section id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+            <div id="quiz-content"></div>
+          </section>
+        </div>
+      </section>
+      <p class="source-note">課堂內容來源：Collocation-bank 第 1–28 課，共 140 個課堂搭配項目（部分搭配跨課重複）。第 1–24 課只有索引；第 25–27 課已補回原文，第 28 課保留原有解釋及小練習。第 25 課原文與舊索引不同，現以原文為準。已識標記儲存喺呢個瀏覽器。</p>
+    </main>
+    <nav class="mobile-dock" aria-label="主要分頁"><a href="index.html"><span aria-hidden="true">⌂</span>首頁</a><button type="button" data-go="lessons"><span aria-hidden="true">▦</span>課堂</button><button type="button" data-go="review"><span aria-hidden="true">◉</span>翻卡</button><button type="button" data-go="quiz"><span aria-hidden="true">✎</span>練習</button></nav>
+    <footer>English Studio <span>英文學習工作枱 / Preview</span></footer>
+  </div>
+</body>
+</html>
