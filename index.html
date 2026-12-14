@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ded4c3">
   <title>Collocation Studio：溫習工作枱</title>
-  <meta name="description" content="用 Collocation-bank 現有課堂翻卡溫習英語搭配，完成第 28 課原有小練習。">
+  <meta name="description" content="重溫 Collocation-bank 第 1–28 課，共 140 個課堂搭配項目。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&amp;family=Karla:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -21,21 +21,21 @@
     <main>
       <div class="intro" id="home">
         <div>
-          <p class="intro-note">IELTS / essay English · 4 課</p>
+          <p class="intro-note">IELTS / essay English · 28 課</p>
           <h1>每日五個，<br><span>用得出<br class="mobile-only">先算識。</span></h1>
-          <p class="intro-copy">揀一課，翻卡重溫搭配；第 28 課仲可以即場做原有練習。</p>
+          <p class="intro-copy">揀一課重溫搭配；第 25–28 課有解釋同原有練習。</p>
           <button type="button" class="start-button" id="start-review">開始溫習 <span aria-hidden="true">↗</span></button>
         </div>
         <div class="hero-art"><span class="hero-ring" aria-hidden="true"></span><img src="learner-character.png" alt="原創插畫：拿住溫習卡嘅學習者"><svg class="hero-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 60 30 84 18 70 42 96 50 70 58 84 82 60 70 50 95 40 70 16 82 30 58 4 50 30 42 16 18 40 30Z"/></svg></div>
       </div>
 
       <section class="progress-hub" aria-label="溫習進度">
-        <div class="progress-copy"><p>你嘅溫習進度</p><strong><span id="known-count">0</span><span class="progress-total"> / 20 個搭配已識</span></strong></div>
+        <div class="progress-copy"><p>你嘅溫習進度</p><strong><span id="known-count">0</span><span class="progress-total"> / 140 個課堂搭配項目已識</span></strong></div>
         <div class="progress-track" id="progress-track" aria-label="已識搭配進度"></div>
         <svg class="progress-sticker" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 60 30 84 18 70 42 96 50 70 58 84 82 60 70 50 95 40 70 16 82 30 58 4 50 30 42 16 18 40 30Z"/></svg>
       </section>
 
-      <div class="explore-heading" id="lessons"><div><p>揀課堂</p><h2>四課，逐張溫習。</h2></div><label class="search-wrap"><span class="visually-hidden">搜尋課堂或搭配</span><input type="search" id="lesson-search" placeholder="搜尋課堂或搭配" autocomplete="off"></label></div>
+      <div class="explore-heading" id="lessons"><div><p>揀課堂</p><h2>28 課，逐張溫習。</h2></div><label class="search-wrap"><span class="visually-hidden">搜尋課堂或搭配</span><input type="search" id="lesson-search" placeholder="搜尋課堂或搭配" autocomplete="off"></label></div>
       <p class="search-status" id="search-status" aria-live="polite"></p>
 
       <section class="workspace" aria-label="溫習工作枱">
@@ -71,7 +71,11 @@
           </section>
         </div>
       </section>
-      <p class="source-note">內容來源：Collocation-bank 現有第 25 至 28 課。第 25 至 27 課只提供搭配清單；第 28 課有完整解釋、例句及原有練習。已識標記只儲存喺呢個瀏覽器。</p>
+      <section class="reading-entry" aria-labelledby="reading-entry-title">
+        <div><p class="section-note">ARTICLE DISSECTOR · 文章精讀</p><h2 id="reading-entry-title">AI、收入差距，同一場敘事之爭。</h2><p>讀 Eduardo Porter 喺 The Guardian 嘅文章拆解：主旨脈絡、六組高價值句型，同三條理解及改寫練習。</p></div>
+        <a class="reading-entry-link" href="reading-ai-inequality.html">打開文章精讀 <span aria-hidden="true">↗</span></a>
+      </section>
+      <p class="source-note">課堂內容來源：Collocation-bank 第 1–28 課，共 140 個課堂搭配項目（部分搭配跨課重複）。第 1–24 課只有索引；第 25–27 課已補回原文，第 28 課保留原有解釋及小練習。第 25 課原文與舊索引不同，現以原文為準。文章精讀內容由 Article Dissector 提供。已識標記儲存喺呢個瀏覽器。</p>
     </main>
     <nav class="mobile-dock" aria-label="主要分頁"><button type="button" data-go="home"><span aria-hidden="true">⌂</span>首頁</button><button type="button" data-go="lessons"><span aria-hidden="true">▦</span>課堂</button><button type="button" data-go="review"><span aria-hidden="true">◉</span>翻卡</button><button type="button" data-go="quiz"><span aria-hidden="true">✎</span>練習</button></nav>
     <footer>Collocation Studio <span>互動溫習試作 / Preview</span></footer>

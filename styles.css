@@ -167,3 +167,19 @@ footer { border-top: 1px solid var(--color-rule); padding: var(--space-lg) 0 var
   .mobile-dock button span { display: block; font-size: 1.2rem; line-height: 1.1; }
   footer { padding-bottom: 100px; }
 }
+
+/* Keep the expanded library compact, with the selected lesson close at hand. */
+.lesson-nav { max-height: 410px; overflow-y: auto; padding: 12px 8px; scrollbar-gutter: stable; }
+.source-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; margin-block: 16px 28px; }
+.source-answers { margin-top: 24px; padding: 16px; border: 1px solid var(--color-rule); border-radius: 16px; }
+.source-answers summary { cursor: pointer; font-weight: 700; }
+@media (max-width: 520px) { .lesson-nav { max-height: 280px; } }
+.progress-track { grid-template-columns: repeat(28,minmax(0,1fr)); gap: 4px; }
+.progress-dot { max-width: 10px; }
+@media (max-width: 760px) { .progress-track { grid-template-columns: repeat(20,minmax(0,1fr)); max-width: none; } }
+.reading-entry { display: flex; align-items: end; justify-content: space-between; gap: var(--space-xl); margin-top: var(--space-xl); padding: var(--space-xl); border-radius: var(--radius-panel); background: var(--color-hero); }
+.reading-entry h2 { font: 700 clamp(1.6rem,3vw,2.3rem)/1.15 var(--font-display); margin: var(--space-xs) 0 var(--space-sm); }
+.reading-entry p:not(.section-note) { max-width: 56ch; line-height: 1.5; }
+.reading-entry-link { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--space-xs) var(--space-lg); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-on-card); text-decoration: none; font-weight: 700; }
+.reading-entry-link:hover { background: var(--color-accent-hover); }
+@media (max-width: 760px) { .reading-entry { display: block; } .reading-entry-link { width: max-content; max-width: 100%; margin-top: var(--space-lg); } }

@@ -1,19 +1,21 @@
 # Collocation Studio
 
-Lightweight static review app. Open `index.html` in a browser; no build or server is required. The chat preview uses the same files.
+Static HTML/CSS/JS review app. Open `index.html` directly; no build or backend is required.
 
 ## Included material
 
-- Lesson 28: five collocations, Cantonese explanations, frames, model sentences and the three original Mini Drill questions. Source: Collocation-bank lesson dated 2026-12-14.
-- Lessons 25–27: the five collocations from each lesson. Their explanations and exercises were not available in the source material supplied to UI Forge.
-- The original Lesson 28 reading passage and passage questions are not included in this first review prototype.
+- Lessons 1–28: five entries each, 140 lesson entries in total. Some phrases repeat across lessons.
+- Lessons 1–24: index phrases only; explanations and exercises were not available.
+- Lessons 25–27: source explanations, examples, Mini Drills, readings and answer keys. Exercises use answer disclosure for self-checking.
+- Lesson 28: explanations, examples and the interactive three-question Mini Drill. Its original reading passage is not included.
+- Article Dissector: a close reading of Eduardo Porter's Guardian article on AI and income inequality, linked from the home page. The original article is linked from the reading page.
 
-The “known” marks and theme choice are saved in this browser's local storage, or the chat preview's own app state. No account is required.
+Lesson 25's recovered source differs from the earlier index. Its recovered phrases take precedence; saved “known” marks for that lesson reset once.
 
 ## Interface
 
-Includes an original generated learner illustration, progress based on actual known marks, lesson search, four colour-coded lesson cards, flip cards, the original Lesson 28 Mini Drill, light/dark mode, and mobile navigation. The visual direction draws from the Brainy Pop case study supplied by Anson; its artwork, mockups, AI tutor features, personas and marketing claims are not reused.
+Search lessons and phrases, flip cards, mark known entries, browse collocations, reveal source answers, and switch light/dark mode. Progress counts lesson entries. Known marks, theme choice and article answer drafts are saved in this browser's local storage. The app includes an original learner illustration and a mobile layout. Google Fonts are optional; system fallbacks are defined.
 
 ## Files
 
-`index.html`, `styles.css`, `tokens.css`, `base.css`, `script.js` and `learner-character.png` form the app. Google Fonts are optional; system fallbacks are defined.
+`index.html`, `styles.css`, `tokens.css`, `base.css`, `script.js` and `learner-character.png` form the lesson app. The reading page uses `reading-ai-inequality.html`, `reading.css` and `reading.js`.
