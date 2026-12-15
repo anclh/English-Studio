@@ -1,48 +1,48 @@
 const lessons = [
   {
-  "n": 29,
-  "title": "Evaluating Evidence",
-  "date": "2026-12-15",
-  "full": true,
-  "items": [
-    {
-      "p": "draw a distinction between",
-      "m": "分清兩者嘅分別",
-      "f": "draw a distinction between + A and B",
-      "s": "We need to draw a distinction between visits and visitors.",
-      "e": "between A or B → between A and B"
-    },
-    {
-      "p": "take into account",
-      "m": "考慮到",
-      "f": "take into account + a factor",
-      "s": "The timetable should take into account the needs of shift workers.",
-      "e": "take in account → take into account"
-    },
-    {
-      "p": "cast doubt on",
-      "m": "令人質疑",
-      "f": "cast doubt on + a claim",
-      "s": "Missing records cast doubt on the accuracy of the estimate.",
-      "e": "cast doubt to → cast doubt on"
-    },
-    {
-      "p": "attribute the increase to",
-      "m": "將升幅歸因於",
-      "f": "attribute the increase to + a possible cause",
-      "s": "It is too early to attribute the increase to cheaper fares.",
-      "e": "attribute the increase on → attribute the increase to"
-    },
-    {
-      "p": "weigh the benefits against",
-      "m": "權衡好處同代價",
-      "f": "weigh the benefits against + the costs",
-      "s": "Councillors must weigh the benefits against the cost of extra staff.",
-      "e": "weigh the benefits with → weigh the benefits against"
-    }
-  ],
-  "reading": "At 8.55 pm, Mei closes her textbook and walks to the bus stop. Until last month, the library shut at seven, ten minutes before her shift ended. Asked whether the new hours have made a difference, she points to the three chapters she has finished this week.\n\nThe branch manager has a different answer ready. In the first month of a trial extending weekday opening hours to nine, the library recorded 1,200 evening visits after seven. “That’s 1,200 extra visits,” he tells the district committee.\n\nOne committee member asks for the figures for the whole day. Monthly visits rose from 10,000 to 10,300. Visits before seven fell by 900. Those numbers **cast doubt on** the manager’s claim. We need to **draw a distinction between** a visit made later and a visit that would never have happened under the old timetable.\n\nEven the gain of 300 deserves a closer look. The trial coincided with the start of the exam season. Any fair comparison must **take into account** the rush for study space. Before we **attribute the increase to** longer hours, we could check whether a similar branch that still closes at seven saw the same rise.\n\nSuppose it did. Would that settle the matter? Mei used to squeeze her reading into a single Saturday visit. She now comes on Wednesday instead. In the monthly figures, that change is worth exactly zero.\n\nTo **weigh the benefits against** the cost of staffing the desk, the committee needs to know what those evening hours buy. For the next month, it could ask a sample of readers one question as they leave: “If we’d closed at seven tonight, where would you have studied?” A quiet room at home and a crowded bus are very different answers."
-},
+    "n": 29,
+    "title": "Evaluating Evidence",
+    "date": "2026-12-15",
+    "full": true,
+    "items": [
+      {
+        "p": "draw a distinction between",
+        "m": "分清兩者嘅分別",
+        "f": "draw a distinction between + A and B",
+        "s": "We need to draw a distinction between visits and visitors.",
+        "e": "between A or B → between A and B"
+      },
+      {
+        "p": "take into account",
+        "m": "考慮到",
+        "f": "take into account + a factor",
+        "s": "The timetable should take into account the needs of shift workers.",
+        "e": "take in account → take into account"
+      },
+      {
+        "p": "cast doubt on",
+        "m": "令人質疑",
+        "f": "cast doubt on + a claim",
+        "s": "Missing records cast doubt on the accuracy of the estimate.",
+        "e": "cast doubt to → cast doubt on"
+      },
+      {
+        "p": "attribute the increase to",
+        "m": "將升幅歸因於",
+        "f": "attribute the increase to + a possible cause",
+        "s": "It is too early to attribute the increase to cheaper fares.",
+        "e": "attribute the increase on → attribute the increase to"
+      },
+      {
+        "p": "weigh the benefits against",
+        "m": "權衡好處同代價",
+        "f": "weigh the benefits against + the costs",
+        "s": "Councillors must weigh the benefits against the cost of extra staff.",
+        "e": "weigh the benefits with → weigh the benefits against"
+      }
+    ],
+    "reading": "At 8.55 pm, Mei closes her textbook and walks to the bus stop. Until last month, the library shut at seven, ten minutes before her shift ended. Asked whether the new hours have made a difference, she points to the three chapters she has finished this week.\n\nThe branch manager has a different answer ready. In the first month of a trial extending weekday opening hours to nine, the library recorded 1,200 evening visits after seven. “That’s 1,200 extra visits,” he tells the district committee.\n\nOne committee member asks for the figures for the whole day. Monthly visits rose from 10,000 to 10,300. Visits before seven fell by 900. Those numbers **cast doubt on** the manager’s claim. We need to **draw a distinction between** a visit made later and a visit that would never have happened under the old timetable.\n\nEven the gain of 300 deserves a closer look. The trial coincided with the start of the exam season. Any fair comparison must **take into account** the rush for study space. Before we **attribute the increase to** longer hours, we could check whether a similar branch that still closes at seven saw the same rise.\n\nSuppose it did. Would that settle the matter? Mei used to squeeze her reading into a single Saturday visit. She now comes on Wednesday instead. In the monthly figures, that change is worth exactly zero.\n\nTo **weigh the benefits against** the cost of staffing the desk, the committee needs to know what those evening hours buy. For the next month, it could ask a sample of readers one question as they leave: “If we’d closed at seven tonight, where would you have studied?” A quiet room at home and a crowded bus are very different answers."
+  },
   {
     "n": 28,
     "date": "2026-12-14",
@@ -245,46 +245,96 @@ const lessons = [
   {
     "n": 24,
     "date": "2026-11-02",
-    "title": "Importance Role",
-    "full": false,
+    "title": "Importance and Role",
+    "full": true,
     "items": [
       {
-        "p": "play a pivotal role in"
+        "p": "play a pivotal role in",
+        "m": "喺…發揮關鍵作用",
+        "e": "in 後用動名詞",
+        "f": "Editors _____ shaping the final story.",
+        "s": "Editors **play a pivotal role in** shaping the final story.",
+        "answer": "play a pivotal role in"
       },
       {
-        "p": "be of paramount importance"
+        "p": "be of paramount importance",
+        "m": "至關重要",
+        "e": "of 後接 importance",
+        "f": "Accuracy must _____ in court reporting.",
+        "s": "Accuracy must **be of paramount importance** in court reporting.",
+        "answer": "be of paramount importance"
       },
       {
-        "p": "serve as a cornerstone of"
+        "p": "serve as a cornerstone of",
+        "m": "作為…嘅基石",
+        "e": "cornerstone 可數",
+        "f": "Open records can _____ public accountability.",
+        "s": "Open records can **serve as a cornerstone of** public accountability.",
+        "answer": "serve as a cornerstone of"
       },
       {
-        "p": "lie at the heart of"
+        "p": "lie at the heart of",
+        "m": "係…嘅核心",
+        "e": "單數主語用 lies",
+        "f": "Questions of fairness _____ the debate.",
+        "s": "Questions of fairness **lie at the heart of** the debate.",
+        "answer": "lie at the heart of"
       },
       {
-        "p": "be indispensable to"
+        "p": "be indispensable to",
+        "m": "對…不可或缺",
+        "e": "to 後寫依賴呢樣嘢嘅人",
+        "f": "Local knowledge can _____ rescue teams.",
+        "s": "Local knowledge can **be indispensable to** rescue teams.",
+        "answer": "be indispensable to"
       }
     ]
   },
   {
     "n": 23,
     "date": "2026-10-29",
-    "title": "Government Society",
-    "full": false,
+    "title": "Government and Society",
+    "full": true,
     "items": [
       {
-        "p": "foster social cohesion"
+        "p": "foster social cohesion",
+        "m": "促進社會凝聚力",
+        "e": "cohesion 係名詞",
+        "f": "Shared gardens can _____ among neighbours.",
+        "s": "Shared gardens can **foster social cohesion** among neighbours.",
+        "answer": "foster social cohesion"
       },
       {
-        "p": "uphold the rule of law"
+        "p": "uphold the rule of law",
+        "m": "維護法治",
+        "e": "rule 前用 the",
+        "f": "Courts must _____ even in a crisis.",
+        "s": "Courts must **uphold the rule of law** even in a crisis.",
+        "answer": "uphold the rule of law"
       },
       {
-        "p": "enhance social mobility"
+        "p": "enhance social mobility",
+        "m": "提升社會流動性",
+        "e": "mobility 指跨階層流動",
+        "f": "Paid internships may _____.",
+        "s": "Paid internships may **enhance social mobility**.",
+        "answer": "enhance social mobility"
       },
       {
-        "p": "restore public confidence"
+        "p": "restore public confidence",
+        "m": "恢復公眾信心",
+        "e": "in 後寫信任對象",
+        "f": "An independent review could _____ in the process.",
+        "s": "An independent review could **restore public confidence** in the process.",
+        "answer": "restore public confidence"
       },
       {
-        "p": "conduct public consultation"
+        "p": "conduct public consultation",
+        "m": "進行公眾諮詢",
+        "e": "on 後寫諮詢議題",
+        "f": "Planners should _____ before changing the route.",
+        "s": "Planners should **conduct public consultation** before changing the route.",
+        "answer": "conduct public consultation"
       }
     ]
   },
@@ -292,22 +342,47 @@ const lessons = [
     "n": 22,
     "date": "2026-10-26",
     "title": "Health",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "maintain a balanced diet"
+        "p": "maintain a balanced diet",
+        "m": "維持均衡飲食",
+        "e": "diet 指飲食模式時可數",
+        "f": "The school menu helps pupils _____.",
+        "s": "The school menu helps pupils **maintain a balanced diet**.",
+        "answer": "maintain a balanced diet"
       },
       {
-        "p": "be prone to"
+        "p": "be prone to",
+        "m": "容易出現…",
+        "e": "to 後可接名詞",
+        "f": "Old scanners can _____ errors.",
+        "s": "Old scanners can **be prone to** errors.",
+        "answer": "be prone to"
       },
       {
-        "p": "seek medical attention"
+        "p": "seek medical attention",
+        "m": "求醫",
+        "e": "seek 後唔加 for",
+        "f": "The leaflet explains when to _____.",
+        "s": "The leaflet explains when to **seek medical attention**.",
+        "answer": "seek medical attention"
       },
       {
-        "p": "curb the spread of"
+        "p": "curb the spread of",
+        "m": "遏止…蔓延",
+        "e": "spread 喺度係名詞",
+        "f": "Moderators try to _____ false rumours.",
+        "s": "Moderators try to **curb the spread of** false rumours.",
+        "answer": "curb the spread of"
       },
       {
-        "p": "promote mental well-being"
+        "p": "promote mental well-being",
+        "m": "促進心理健康",
+        "e": "well-being 留意連字號",
+        "f": "Peer groups aim to _____ at work.",
+        "s": "Peer groups aim to **promote mental well-being** at work.",
+        "answer": "promote mental well-being"
       }
     ]
   },
@@ -315,22 +390,47 @@ const lessons = [
     "n": 21,
     "date": "2026-10-22",
     "title": "Technology",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "harness the power of"
+        "p": "harness the power of",
+        "m": "善用…嘅力量",
+        "e": "of 後寫可利用嘅資源",
+        "f": "Archives can _____ crowdsourcing to label photographs.",
+        "s": "Archives can **harness the power of** crowdsourcing to label photographs.",
+        "answer": "harness the power of"
       },
       {
-        "p": "become obsolete"
+        "p": "become obsolete",
+        "m": "變得過時",
+        "e": "become 後接形容詞",
+        "f": "File formats can _____ within a decade.",
+        "s": "File formats can **become obsolete** within a decade.",
+        "answer": "become obsolete"
       },
       {
-        "p": "enhance productivity"
+        "p": "enhance productivity",
+        "m": "提升生產力",
+        "e": "productivity 同 production 意思唔同",
+        "f": "Shorter meetings could _____ across the team.",
+        "s": "Shorter meetings could **enhance productivity** across the team.",
+        "answer": "enhance productivity"
       },
       {
-        "p": "automate routine tasks"
+        "p": "automate routine tasks",
+        "m": "將例行工作自動化",
+        "e": "automate 係動詞",
+        "f": "Small firms can _____ such as filing invoices.",
+        "s": "Small firms can **automate routine tasks** such as filing invoices.",
+        "answer": "automate routine tasks"
       },
       {
-        "p": "gain a competitive edge"
+        "p": "gain a competitive edge",
+        "m": "取得競爭優勢",
+        "e": "edge 前用 a",
+        "f": "Fast delivery helps local shops _____.",
+        "s": "Fast delivery helps local shops **gain a competitive edge**.",
+        "answer": "gain a competitive edge"
       }
     ]
   },
@@ -338,22 +438,47 @@ const lessons = [
     "n": 20,
     "date": "2026-10-19",
     "title": "Environment",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "tackle climate change"
+        "p": "tackle climate change",
+        "m": "應對氣候變化",
+        "e": "tackle 直接接議題",
+        "f": "Cities can work together to _____.",
+        "s": "Cities can work together to **tackle climate change**.",
+        "answer": "tackle climate change"
       },
       {
-        "p": "emit greenhouse gases"
+        "p": "emit greenhouse gases",
+        "m": "排放溫室氣體",
+        "e": "emit 係動詞，emission 係名詞",
+        "f": "Landfills _____ as waste decomposes.",
+        "s": "Landfills **emit greenhouse gases** as waste decomposes.",
+        "answer": "emit greenhouse gases"
       },
       {
-        "p": "adopt eco-friendly practices"
+        "p": "adopt eco-friendly practices",
+        "m": "採用環保做法",
+        "e": "adopt 係採用，adapt 係適應",
+        "f": "Hotels can _____ such as reusing towels.",
+        "s": "Hotels can **adopt eco-friendly practices** such as reusing towels.",
+        "answer": "adopt eco-friendly practices"
       },
       {
-        "p": "cut down on energy consumption"
+        "p": "cut down on energy consumption",
+        "m": "減少能源消耗",
+        "e": "cut down on 後接名詞",
+        "f": "Timers help _____ after office hours.",
+        "s": "Timers help **cut down on energy consumption** after office hours.",
+        "answer": "cut down on energy consumption"
       },
       {
-        "p": "protect endangered species"
+        "p": "protect endangered species",
+        "m": "保護瀕危物種",
+        "e": "species 單複數同形",
+        "f": "Rangers patrol nesting sites to _____.",
+        "s": "Rangers patrol nesting sites to **protect endangered species**.",
+        "answer": "protect endangered species"
       }
     ]
   },
@@ -361,22 +486,47 @@ const lessons = [
     "n": 19,
     "date": "2026-10-15",
     "title": "Education",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "acquire essential skills"
+        "p": "acquire essential skills",
+        "m": "掌握必要技能",
+        "e": "acquire 指逐步學到",
+        "f": "Trainees _____ through supervised practice.",
+        "s": "Trainees **acquire essential skills** through supervised practice.",
+        "answer": "acquire essential skills"
       },
       {
-        "p": "drop out of school"
+        "p": "drop out of school",
+        "m": "輟學",
+        "e": "drop out of 三個字要齊",
+        "f": "Some teenagers _____ to support their families.",
+        "s": "Some teenagers **drop out of school** to support their families.",
+        "answer": "drop out of school"
       },
       {
-        "p": "receive a well-rounded education"
+        "p": "receive a well-rounded education",
+        "m": "接受全面教育",
+        "e": "well-rounded 作定語要加連字號",
+        "f": "Pupils should _____ that includes the arts.",
+        "s": "Pupils should **receive a well-rounded education** that includes the arts.",
+        "answer": "receive a well-rounded education"
       },
       {
-        "p": "gain admission to"
+        "p": "gain admission to",
+        "m": "獲准入讀",
+        "e": "admission 配 to",
+        "f": "Applicants must pass an audition to _____ the academy.",
+        "s": "Applicants must pass an audition to **gain admission to** the academy.",
+        "answer": "gain admission to"
       },
       {
-        "p": "undertake vocational training"
+        "p": "undertake vocational training",
+        "m": "接受職業培訓",
+        "e": "training 泛指培訓時不可數",
+        "f": "School leavers can _____ while earning a wage.",
+        "s": "School leavers can **undertake vocational training** while earning a wage.",
+        "answer": "undertake vocational training"
       }
     ]
   },
@@ -384,22 +534,47 @@ const lessons = [
     "n": 18,
     "date": "2026-10-12",
     "title": "Opinion, Argument and Conclusion",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "take the stance that"
+        "p": "take the stance that",
+        "m": "採取…立場",
+        "e": "that 後接完整主張",
+        "f": "The editors _____ sources should be named.",
+        "s": "The editors **take the stance that** sources should be named.",
+        "answer": "take the stance that"
       },
       {
-        "p": "put forward the argument that"
+        "p": "put forward the argument that",
+        "m": "提出…論點",
+        "e": "argument 後用 that 引出內容",
+        "f": "Critics _____ the fee discourages visitors.",
+        "s": "Critics **put forward the argument that** the fee discourages visitors.",
+        "answer": "put forward the argument that"
       },
       {
-        "p": "make a compelling case for"
+        "p": "make a compelling case for",
+        "m": "有力論證…嘅好處",
+        "e": "for 後可接動名詞",
+        "f": "These results _____ extending the trial.",
+        "s": "These results **make a compelling case for** extending the trial.",
+        "answer": "make a compelling case for"
       },
       {
-        "p": "remain unconvinced by"
+        "p": "remain unconvinced by",
+        "m": "仍未被…說服",
+        "e": "by 後寫理由或證據",
+        "f": "Many tenants _____ the new estimates.",
+        "s": "Many tenants **remain unconvinced by** the new estimates.",
+        "answer": "remain unconvinced by"
       },
       {
-        "p": "weigh up the evidence"
+        "p": "weigh up the evidence",
+        "m": "衡量證據",
+        "e": "evidence 不可數",
+        "f": "Jurors must _____ before deciding.",
+        "s": "Jurors must **weigh up the evidence** before deciding.",
+        "answer": "weigh up the evidence"
       }
     ]
   },
@@ -407,22 +582,47 @@ const lessons = [
     "n": 17,
     "date": "2026-10-08",
     "title": "Increase, Decrease and Quantity",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "a growing number of"
+        "p": "a growing number of",
+        "m": "愈來愈多",
+        "e": "a number of 後接可數複數",
+        "f": "We serve _____ overseas customers.",
+        "s": "We serve **a growing number of** overseas customers.",
+        "answer": "a growing number of"
       },
       {
-        "p": "rise steadily"
+        "p": "rise steadily",
+        "m": "穩步上升",
+        "e": "rise 係自動詞",
+        "f": "Sales tend to _____ through the autumn.",
+        "s": "Sales tend to **rise steadily** through the autumn.",
+        "answer": "rise steadily"
       },
       {
-        "p": "a dramatic fall in"
+        "p": "a dramatic fall in",
+        "m": "大幅下跌",
+        "e": "in 後寫指標，of 後寫跌幅",
+        "f": "The shop recorded _____ returns.",
+        "s": "The shop recorded **a dramatic fall in** returns.",
+        "answer": "a dramatic fall in"
       },
       {
-        "p": "reach a peak of"
+        "p": "reach a peak of",
+        "m": "達到…嘅高峰",
+        "e": "of 後寫最高值",
+        "f": "Demand may _____ 800 orders a day.",
+        "s": "Demand may **reach a peak of** 800 orders a day.",
+        "answer": "reach a peak of"
       },
       {
-        "p": "level off"
+        "p": "level off",
+        "m": "趨於平穩",
+        "e": "可用 at 引出穩定水平",
+        "f": "After a strong start, sales began to _____.",
+        "s": "After a strong start, sales began to **level off**.",
+        "answer": "level off"
       }
     ]
   },
@@ -430,22 +630,47 @@ const lessons = [
     "n": 16,
     "date": "2026-10-05",
     "title": "Solutions and Measures",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "take decisive action"
+        "p": "take decisive action",
+        "m": "採取果斷行動",
+        "e": "action 喺度唔加 an",
+        "f": "The board must _____ before the lease expires.",
+        "s": "The board must **take decisive action** before the lease expires.",
+        "answer": "take decisive action"
       },
       {
-        "p": "find a viable solution to"
+        "p": "find a viable solution to",
+        "m": "搵到可行方案",
+        "e": "solution to + 問題",
+        "f": "Engineers must _____ the drainage problem.",
+        "s": "Engineers must **find a viable solution to** the drainage problem.",
+        "answer": "find a viable solution to"
       },
       {
-        "p": "alleviate the pressure on"
+        "p": "alleviate the pressure on",
+        "m": "紓緩…嘅壓力",
+        "e": "pressure on + 承受壓力嘅一方",
+        "f": "Extra trains could _____ bus services.",
+        "s": "Extra trains could **alleviate the pressure on** bus services.",
+        "answer": "alleviate the pressure on"
       },
       {
-        "p": "raise public awareness of"
+        "p": "raise public awareness of",
+        "m": "提高公眾對…嘅認識",
+        "e": "awareness of + 議題",
+        "f": "Posters can _____ hidden fees.",
+        "s": "Posters can **raise public awareness of** hidden fees.",
+        "answer": "raise public awareness of"
       },
       {
-        "p": "provide incentives for sb to + V"
+        "p": "provide incentives for sb to + V",
+        "m": "提供誘因鼓勵某人做某事",
+        "e": "for 後寫對象，to 後寫動作",
+        "f": "Rebates can _____ upgrade their equipment.",
+        "s": "Rebates can **provide incentives for firms to** upgrade their equipment.",
+        "answer": "provide incentives for firms to"
       }
     ]
   },
@@ -453,22 +678,47 @@ const lessons = [
     "n": 15,
     "date": "2026-10-01",
     "title": "Problems and Threats",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "be plagued by"
+        "p": "be plagued by",
+        "m": "長期受…困擾",
+        "e": "被動式用 by",
+        "f": "Old buildings may _____ leaks.",
+        "s": "Old buildings may **be plagued by** leaks.",
+        "answer": "be plagued by"
       },
       {
-        "p": "be under threat"
+        "p": "be under threat",
+        "m": "受到威脅",
+        "e": "under threat 唔加 a",
+        "f": "The market may _____ from redevelopment.",
+        "s": "The market may **be under threat** from redevelopment.",
+        "answer": "be under threat"
       },
       {
-        "p": "run the risk of"
+        "p": "run the risk of",
+        "m": "冒住…嘅風險",
+        "e": "of 後用動名詞",
+        "f": "Late applicants _____ losing their places.",
+        "s": "Late applicants **run the risk of** losing their places.",
+        "answer": "run the risk of"
       },
       {
-        "p": "be vulnerable to"
+        "p": "be vulnerable to",
+        "m": "容易受…侵害",
+        "e": "to 係介詞",
+        "f": "Small shops can _____ sudden rent increases.",
+        "s": "Small shops can **be vulnerable to** sudden rent increases.",
+        "answer": "be vulnerable to"
       },
       {
-        "p": "present a formidable challenge"
+        "p": "present a formidable challenge",
+        "m": "構成艱巨挑戰",
+        "e": "for 後寫面對挑戰嘅人",
+        "f": "Steep paths _____ for wheelchair users.",
+        "s": "Steep paths **present a formidable challenge** for wheelchair users.",
+        "answer": "present a formidable challenge"
       }
     ]
   },
@@ -476,22 +726,47 @@ const lessons = [
     "n": 14,
     "date": "2026-09-28",
     "title": "Cause and Result",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "arise from"
+        "p": "arise from",
+        "m": "由…引起",
+        "e": "arise 唔用被動式",
+        "f": "Errors often _____ missing labels.",
+        "s": "Errors often **arise from** missing labels.",
+        "answer": "arise from"
       },
       {
-        "p": "be the root cause of"
+        "p": "be the root cause of",
+        "m": "係…嘅根本原因",
+        "e": "of 後寫問題",
+        "f": "Poor drainage may _____ repeated flooding.",
+        "s": "Poor drainage may **be the root cause of** repeated flooding.",
+        "answer": "be the root cause of"
       },
       {
-        "p": "culminate in"
+        "p": "culminate in",
+        "m": "最終以…作結",
+        "e": "in 後寫最後成果",
+        "f": "The workshops will _____ a public exhibition.",
+        "s": "The workshops will **culminate in** a public exhibition.",
+        "answer": "culminate in"
       },
       {
-        "p": "be largely due to"
+        "p": "be largely due to",
+        "m": "主要由於",
+        "e": "due to 後用名詞",
+        "f": "The difference may _____ seasonal demand.",
+        "s": "The difference may **be largely due to** seasonal demand.",
+        "answer": "be largely due to"
       },
       {
-        "p": "be a direct consequence of"
+        "p": "be a direct consequence of",
+        "m": "係…嘅直接後果",
+        "e": "consequence of 後寫成因",
+        "f": "The backlog could _____ the closure.",
+        "s": "The backlog could **be a direct consequence of** the closure.",
+        "answer": "be a direct consequence of"
       }
     ]
   },
@@ -499,22 +774,47 @@ const lessons = [
     "n": 13,
     "date": "2026-09-24",
     "title": "Impact / Effect",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "have far-reaching consequences for"
+        "p": "have far-reaching consequences for",
+        "m": "對…有深遠後果",
+        "e": "far-reaching 作定語要加連字號",
+        "f": "A port closure could _____ local traders.",
+        "s": "A port closure could **have far-reaching consequences for** local traders.",
+        "answer": "have far-reaching consequences for"
       },
       {
-        "p": "exert a strong influence on"
+        "p": "exert a strong influence on",
+        "m": "對…有強大影響力",
+        "e": "influence 作名詞配 on",
+        "f": "Friends can _____ spending habits.",
+        "s": "Friends can **exert a strong influence on** spending habits.",
+        "answer": "exert a strong influence on"
       },
       {
-        "p": "bring about change"
+        "p": "bring about change",
+        "m": "促成改變",
+        "e": "bring about 係促成，唔係帶返",
+        "f": "Small experiments can _____ across a school.",
+        "s": "Small experiments can **bring about change** across a school.",
+        "answer": "bring about change"
       },
       {
-        "p": "have a knock-on effect on"
+        "p": "have a knock-on effect on",
+        "m": "對…產生連鎖影響",
+        "e": "knock-on 作定語要加連字號",
+        "f": "A delayed ferry can _____ bus schedules.",
+        "s": "A delayed ferry can **have a knock-on effect on** bus schedules.",
+        "answer": "have a knock-on effect on"
       },
       {
-        "p": "take its toll on"
+        "p": "take its toll on",
+        "m": "逐漸損害",
+        "e": "複數主語用 their toll",
+        "f": "A long commute can _____ family life.",
+        "s": "A long commute can **take its toll on** family life.",
+        "answer": "take its toll on"
       }
     ]
   },
@@ -522,22 +822,47 @@ const lessons = [
     "n": 12,
     "date": "2026-09-22",
     "title": "Importance / Role",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "play a vital role in"
+        "p": "play a vital role in",
+        "m": "喺…發揮重要作用",
+        "e": "in 後用動名詞",
+        "f": "Volunteers _____ welcoming new arrivals.",
+        "s": "Volunteers **play a vital role in** welcoming new arrivals.",
+        "answer": "play a vital role in"
       },
       {
-        "p": "be of great importance to"
+        "p": "be of great importance to",
+        "m": "對…十分重要",
+        "e": "of + 名詞相當於形容詞",
+        "f": "Reliable buses can _____ shift workers.",
+        "s": "Reliable buses can **be of great importance to** shift workers.",
+        "answer": "be of great importance to"
       },
       {
-        "p": "be essential to"
+        "p": "be essential to",
+        "m": "對…必不可少",
+        "e": "to 後接名詞，亦可用 for",
+        "f": "Clear labels may _____ safe use.",
+        "s": "Clear labels may **be essential to** safe use.",
+        "answer": "be essential to"
       },
       {
-        "p": "be instrumental in"
+        "p": "be instrumental in",
+        "m": "對促成…起關鍵作用",
+        "e": "in 後接動名詞",
+        "f": "A local guide can _____ resolving disputes.",
+        "s": "A local guide can **be instrumental in** resolving disputes.",
+        "answer": "be instrumental in"
       },
       {
-        "p": "occupy a central place in"
+        "p": "occupy a central place in",
+        "m": "喺…佔核心地位",
+        "e": "place 前用 a",
+        "f": "Stories still _____ family life.",
+        "s": "Stories still **occupy a central place in** family life.",
+        "answer": "occupy a central place in"
       }
     ]
   },
@@ -545,22 +870,47 @@ const lessons = [
     "n": 11,
     "date": "2026-09-21",
     "title": "Government and Society",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "introduce legislation"
+        "p": "introduce legislation",
+        "m": "提出法例",
+        "e": "legislation 不可數",
+        "f": "Ministers plan to _____ on food labelling.",
+        "s": "Ministers plan to **introduce legislation** on food labelling.",
+        "answer": "introduce legislation"
       },
       {
-        "p": "enforce the law"
+        "p": "enforce the law",
+        "m": "執行法律",
+        "e": "enforce 指執行，enact 指制定",
+        "f": "Inspectors need resources to _____ fairly.",
+        "s": "Inspectors need resources to **enforce the law** fairly.",
+        "answer": "enforce the law"
       },
       {
-        "p": "allocate public funds"
+        "p": "allocate public funds",
+        "m": "分配公帑",
+        "e": "用 allocate funds to + 項目",
+        "f": "Councils must _____ to urgent repairs.",
+        "s": "Councils must **allocate public funds** to urgent repairs.",
+        "answer": "allocate public funds"
       },
       {
-        "p": "maintain social stability"
+        "p": "maintain social stability",
+        "m": "維持社會穩定",
+        "e": "stability 係名詞，stable 係形容詞",
+        "f": "Fair procedures can help _____.",
+        "s": "Fair procedures can help **maintain social stability**.",
+        "answer": "maintain social stability"
       },
       {
-        "p": "tackle social inequality"
+        "p": "tackle social inequality",
+        "m": "應對社會不平等",
+        "e": "tackle 後唔加 with",
+        "f": "Housing reform alone cannot _____.",
+        "s": "Housing reform alone cannot **tackle social inequality**.",
+        "answer": "tackle social inequality"
       }
     ]
   },
@@ -568,22 +918,47 @@ const lessons = [
     "n": 10,
     "date": "2026-09-20",
     "title": "Health",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "lead a sedentary lifestyle"
+        "p": "lead a sedentary lifestyle",
+        "m": "過住缺乏活動嘅生活",
+        "e": "lifestyle 可數，單數用 a",
+        "f": "People who work from home may _____.",
+        "s": "People who work from home may **lead a sedentary lifestyle**.",
+        "answer": "lead a sedentary lifestyle"
       },
       {
-        "p": "suffer from chronic diseases"
+        "p": "suffer from chronic diseases",
+        "m": "患有慢性病",
+        "e": "suffer 後用 from 引出疾病",
+        "f": "Some residents _____ that limit their mobility.",
+        "s": "Some residents **suffer from chronic diseases** that limit their mobility.",
+        "answer": "suffer from chronic diseases"
       },
       {
-        "p": "have access to healthcare"
+        "p": "have access to healthcare",
+        "m": "能夠獲得醫療服務",
+        "e": "have access to，唔加 an",
+        "f": "Remote communities should _____ throughout the year.",
+        "s": "Remote communities should **have access to healthcare** throughout the year.",
+        "answer": "have access to healthcare"
       },
       {
-        "p": "improve public health"
+        "p": "improve public health",
+        "m": "改善公共衞生",
+        "e": "public health 前通常唔加 the",
+        "f": "Better sanitation can _____.",
+        "s": "Better sanitation can **improve public health**.",
+        "answer": "improve public health"
       },
       {
-        "p": "enjoy a longer life expectancy"
+        "p": "enjoy a longer life expectancy",
+        "m": "享有較長預期壽命",
+        "e": "longer 表示比較",
+        "f": "Residents of the wealthier district may _____.",
+        "s": "Residents of the wealthier district may **enjoy a longer life expectancy**.",
+        "answer": "enjoy a longer life expectancy"
       }
     ]
   },
@@ -591,22 +966,47 @@ const lessons = [
     "n": 9,
     "date": "2026-09-19",
     "title": "Technology",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "rely heavily on technology"
+        "p": "rely heavily on technology",
+        "m": "高度依賴科技",
+        "e": "rely 配 on",
+        "f": "Modern ports _____ to track cargo.",
+        "s": "Modern ports **rely heavily on technology** to track cargo.",
+        "answer": "rely heavily on technology"
       },
       {
-        "p": "keep pace with technological advances"
+        "p": "keep pace with technological advances",
+        "m": "跟上科技進步",
+        "e": "pace 前唔加 the",
+        "f": "Teachers need time to _____.",
+        "s": "Teachers need time to **keep pace with technological advances**.",
+        "answer": "keep pace with technological advances"
       },
       {
-        "p": "bridge the digital divide"
+        "p": "bridge the digital divide",
+        "m": "收窄數碼鴻溝",
+        "e": "divide 喺度係名詞",
+        "f": "Device loans can help _____.",
+        "s": "Device loans can help **bridge the digital divide**.",
+        "answer": "bridge the digital divide"
       },
       {
-        "p": "raise privacy concerns"
+        "p": "raise privacy concerns",
+        "m": "引起私隱疑慮",
+        "e": "raise 直接接賓語，rise 唔得",
+        "f": "Classroom cameras _____.",
+        "s": "Classroom cameras **raise privacy concerns**.",
+        "answer": "raise privacy concerns"
       },
       {
-        "p": "transform the way we …"
+        "p": "transform the way we …",
+        "m": "改變我哋…嘅方式",
+        "e": "we 後接動詞，省略號唔使寫",
+        "f": "Live captions could _____ attend meetings.",
+        "s": "Live captions could **transform the way we** attend meetings.",
+        "answer": "transform the way we"
       }
     ]
   },
@@ -614,22 +1014,47 @@ const lessons = [
     "n": 8,
     "date": "2026-09-18",
     "title": "Environment",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "cause irreversible damage to"
+        "p": "cause irreversible damage to",
+        "m": "對…造成不可逆轉嘅破壞",
+        "e": "damage 泛指損害，唔加 s",
+        "f": "Mining can _____ ancient caves.",
+        "s": "Mining can **cause irreversible damage to** ancient caves.",
+        "answer": "cause irreversible damage to"
       },
       {
-        "p": "deplete natural resources"
+        "p": "deplete natural resources",
+        "m": "耗盡天然資源",
+        "e": "deplete 直接接資源",
+        "f": "Wasteful production can _____.",
+        "s": "Wasteful production can **deplete natural resources**.",
+        "answer": "deplete natural resources"
       },
       {
-        "p": "reduce carbon emissions"
+        "p": "reduce carbon emissions",
+        "m": "減少碳排放",
+        "e": "emissions 講排放量常用複數",
+        "f": "Sharing deliveries can _____.",
+        "s": "Sharing deliveries can **reduce carbon emissions**.",
+        "answer": "reduce carbon emissions"
       },
       {
-        "p": "switch to renewable energy sources"
+        "p": "switch to renewable energy sources",
+        "m": "轉用可再生能源",
+        "e": "由 A 轉去 B 用 switch from A to B",
+        "f": "Factories could _____ as contracts expire.",
+        "s": "Factories could **switch to renewable energy sources** as contracts expire.",
+        "answer": "switch to renewable energy sources"
       },
       {
-        "p": "preserve biodiversity"
+        "p": "preserve biodiversity",
+        "m": "保育生物多樣性",
+        "e": "biodiversity 通常不可數",
+        "f": "Wildlife corridors help _____.",
+        "s": "Wildlife corridors help **preserve biodiversity**.",
+        "answer": "preserve biodiversity"
       }
     ]
   },
@@ -637,22 +1062,47 @@ const lessons = [
     "n": 7,
     "date": "2026-09-17",
     "title": "Education",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "pursue higher education"
+        "p": "pursue higher education",
+        "m": "升讀大專",
+        "e": "education 泛指教育時唔加 an",
+        "f": "Some apprentices later _____ abroad.",
+        "s": "Some apprentices later **pursue higher education** abroad.",
+        "answer": "pursue higher education"
       },
       {
-        "p": "equip students with"
+        "p": "equip students with",
+        "m": "令學生具備",
+        "e": "with 後寫技能或工具",
+        "f": "Debates _____ negotiation skills.",
+        "s": "Debates **equip students with** negotiation skills.",
+        "answer": "equip students with"
       },
       {
-        "p": "place a strong emphasis on"
+        "p": "place a strong emphasis on",
+        "m": "非常重視",
+        "e": "on 後可接動名詞",
+        "f": "These courses _____ oral communication.",
+        "s": "These courses **place a strong emphasis on** oral communication.",
+        "answer": "place a strong emphasis on"
       },
       {
-        "p": "foster critical thinking"
+        "p": "foster critical thinking",
+        "m": "培養批判思維",
+        "e": "thinking 喺度不可數",
+        "f": "Comparing headlines can _____.",
+        "s": "Comparing headlines can **foster critical thinking**.",
+        "answer": "foster critical thinking"
       },
       {
-        "p": "have access to education"
+        "p": "have access to education",
+        "m": "有機會接受教育",
+        "e": "access 後用 to",
+        "f": "All children should _____ regardless of income.",
+        "s": "All children should **have access to education** regardless of income.",
+        "answer": "have access to education"
       }
     ]
   },
@@ -660,22 +1110,47 @@ const lessons = [
     "n": 6,
     "date": "2026-09-16",
     "title": "Opinion / Argument / Conclusion",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "hold the view that"
+        "p": "hold the view that",
+        "m": "持有…觀點",
+        "e": "that 後接完整分句",
+        "f": "Some parents _____ homework should be optional.",
+        "s": "Some parents **hold the view that** homework should be optional.",
+        "answer": "hold the view that"
       },
       {
-        "p": "it is widely believed that"
+        "p": "it is widely believed that",
+        "m": "人們普遍相信",
+        "e": "普遍信念唔等於證據",
+        "f": "In this town, _____ the old pier brings good luck.",
+        "s": "In this town, **it is widely believed that** the old pier brings good luck.",
+        "answer": "it is widely believed that"
       },
       {
-        "p": "lend support to"
+        "p": "lend support to",
+        "m": "為…提供支持",
+        "e": "support 作不可數名詞",
+        "f": "The interviews _____ our hypothesis.",
+        "s": "The interviews **lend support to** our hypothesis.",
+        "answer": "lend support to"
       },
       {
-        "p": "cast doubt on"
+        "p": "cast doubt on",
+        "m": "令人質疑",
+        "e": "用 on 引出受質疑嘅講法",
+        "f": "Contradictory dates _____ the witness’s account.",
+        "s": "Contradictory dates **cast doubt on** the witness’s account.",
+        "answer": "cast doubt on"
       },
       {
-        "p": "reach the conclusion that"
+        "p": "reach the conclusion that",
+        "m": "得出結論",
+        "e": "that 後寫結論內容",
+        "f": "We may _____ the trial needs more time.",
+        "s": "We may **reach the conclusion that** the trial needs more time.",
+        "answer": "reach the conclusion that"
       }
     ]
   },
@@ -683,22 +1158,47 @@ const lessons = [
     "n": 5,
     "date": "2026-09-15",
     "title": "Increase / Decrease / Quantity",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "a sharp increase in"
+        "p": "a sharp increase in",
+        "m": "急升",
+        "e": "in 後寫上升嘅項目",
+        "f": "The station reported _____ passenger numbers.",
+        "s": "The station reported **a sharp increase in** passenger numbers.",
+        "answer": "a sharp increase in"
       },
       {
-        "p": "decline significantly"
+        "p": "decline significantly",
+        "m": "顯著下降",
+        "e": "動詞用副詞 significantly 修飾",
+        "f": "Demand may _____ after the holidays.",
+        "s": "Demand may **decline significantly** after the holidays.",
+        "answer": "decline significantly"
       },
       {
-        "p": "a substantial proportion of"
+        "p": "a substantial proportion of",
+        "m": "相當大嘅比例",
+        "e": "of 後寫整體",
+        "f": "Rent absorbs _____ her income.",
+        "s": "Rent absorbs **a substantial proportion of** her income.",
+        "answer": "a substantial proportion of"
       },
       {
-        "p": "experience a surge in"
+        "p": "experience a surge in",
+        "m": "經歷急增",
+        "e": "surge 前用 a",
+        "f": "Hotels often _____ bookings before festivals.",
+        "s": "Hotels often **experience a surge in** bookings before festivals.",
+        "answer": "experience a surge in"
       },
       {
-        "p": "account for"
+        "p": "account for",
+        "m": "佔",
+        "e": "講比例用 for",
+        "f": "Online orders _____ half of our sales.",
+        "s": "Online orders **account for** half of our sales.",
+        "answer": "account for"
       }
     ]
   },
@@ -706,22 +1206,47 @@ const lessons = [
     "n": 4,
     "date": "2026-09-14",
     "title": "Solutions and Measures",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "take measures to"
+        "p": "take measures to",
+        "m": "採取措施去",
+        "e": "to 後接原形動詞",
+        "f": "Schools can _____ prevent bullying.",
+        "s": "Schools can **take measures to** prevent bullying.",
+        "answer": "take measures to"
       },
       {
-        "p": "implement policies"
+        "p": "implement policies",
+        "m": "落實政策",
+        "e": "implement 指執行，propose 指提出",
+        "f": "Managers must _____ consistently across branches.",
+        "s": "Managers must **implement policies** consistently across branches.",
+        "answer": "implement policies"
       },
       {
-        "p": "address the issue"
+        "p": "address the issue",
+        "m": "處理問題",
+        "e": "address 後唔加 to",
+        "f": "We need to _____ of unpaid overtime.",
+        "s": "We need to **address the issue** of unpaid overtime.",
+        "answer": "address the issue"
       },
       {
-        "p": "mitigate the effects of"
+        "p": "mitigate the effects of",
+        "m": "減輕…嘅影響",
+        "e": "減輕程度，未必完全消除",
+        "f": "Trees can _____ extreme heat.",
+        "s": "Trees can **mitigate the effects of** extreme heat.",
+        "answer": "mitigate the effects of"
       },
       {
-        "p": "put forward proposals"
+        "p": "put forward proposals",
+        "m": "提出建議",
+        "e": "for 後寫建議用途",
+        "f": "Residents can _____ for safer crossings.",
+        "s": "Residents can **put forward proposals** for safer crossings.",
+        "answer": "put forward proposals"
       }
     ]
   },
@@ -729,22 +1254,47 @@ const lessons = [
     "n": 3,
     "date": "2026-09-13",
     "title": "Problems and Threats",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "pose a threat to"
+        "p": "pose a threat to",
+        "m": "威脅到",
+        "e": "threat 係名詞，動詞係 threaten",
+        "f": "Loose tiles _____ pedestrians.",
+        "s": "Loose tiles **pose a threat to** pedestrians.",
+        "answer": "pose a threat to"
       },
       {
-        "p": "raise concerns about"
+        "p": "raise concerns about",
+        "m": "引起對…嘅疑慮",
+        "e": "about 後寫爭議焦點",
+        "f": "Hidden fees _____ fairness.",
+        "s": "Hidden fees **raise concerns about** fairness.",
+        "answer": "raise concerns about"
       },
       {
-        "p": "be faced with"
+        "p": "be faced with",
+        "m": "面對",
+        "e": "被動用 with，主動 face 直接接賓語",
+        "f": "Graduates may _____ a difficult choice.",
+        "s": "Graduates may **be faced with** a difficult choice.",
+        "answer": "be faced with"
       },
       {
-        "p": "exacerbate the problem"
+        "p": "exacerbate the problem",
+        "m": "令問題惡化",
+        "e": "exacerbate 直接接賓語",
+        "f": "Cutting night services could _____ of overcrowding.",
+        "s": "Cutting night services could **exacerbate the problem** of overcrowding.",
+        "answer": "exacerbate the problem"
       },
       {
-        "p": "be a major concern"
+        "p": "be a major concern",
+        "m": "係一大憂慮",
+        "e": "單數 concern 前加 a",
+        "f": "Noise may _____ for nearby residents.",
+        "s": "Noise may **be a major concern** for nearby residents.",
+        "answer": "be a major concern"
       }
     ]
   },
@@ -752,22 +1302,47 @@ const lessons = [
     "n": 2,
     "date": "2026-09-12",
     "title": "Cause and Result",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "lead to"
+        "p": "lead to",
+        "m": "導致",
+        "e": "to 後可接動名詞",
+        "f": "Unclear signs can _____ delays.",
+        "s": "Unclear signs can **lead to** delays.",
+        "answer": "lead to"
       },
       {
-        "p": "result in"
+        "p": "result in",
+        "m": "結果造成",
+        "e": "in 後寫結果，from 後寫原因",
+        "f": "A missed connection can _____ an overnight stay.",
+        "s": "A missed connection can **result in** an overnight stay.",
+        "answer": "result in"
       },
       {
-        "p": "stem from"
+        "p": "stem from",
+        "m": "源於",
+        "e": "先寫結果，再寫根源",
+        "f": "Many disputes _____ vague contracts.",
+        "s": "Many disputes **stem from** vague contracts.",
+        "answer": "stem from"
       },
       {
-        "p": "give rise to"
+        "p": "give rise to",
+        "m": "引起",
+        "e": "rise 前唔加 a",
+        "f": "Shared desks can _____ disputes over space.",
+        "s": "Shared desks can **give rise to** disputes over space.",
+        "answer": "give rise to"
       },
       {
-        "p": "be attributed to"
+        "p": "be attributed to",
+        "m": "被歸因於",
+        "e": "被動式保留 be",
+        "f": "The delay may _____ a shortage of drivers.",
+        "s": "The delay may **be attributed to** a shortage of drivers.",
+        "answer": "be attributed to"
       }
     ]
   },
@@ -775,22 +1350,47 @@ const lessons = [
     "n": 1,
     "date": "2026-09-11",
     "title": "Impact / Effect",
-    "full": false,
+    "full": true,
     "items": [
       {
-        "p": "have a significant impact on"
+        "p": "have a significant impact on",
+        "m": "對…有顯著影響",
+        "e": "impact on + 對象",
+        "f": "Bus fares can _____ household budgets.",
+        "s": "Bus fares can **have a significant impact on** household budgets.",
+        "answer": "have a significant impact on"
       },
       {
-        "p": "have a profound impact on"
+        "p": "have a profound impact on",
+        "m": "對…有深遠影響",
+        "e": "profound 指影響深，唔單止範圍廣",
+        "f": "A good mentor can _____ a young writer.",
+        "s": "A good mentor can **have a profound impact on** a young writer.",
+        "answer": "have a profound impact on"
       },
       {
-        "p": "have a detrimental / adverse effect on"
+        "p": "have a detrimental / adverse effect on",
+        "m": "對…有害",
+        "e": "detrimental 同 adverse 二選一",
+        "f": "Constant interruptions can _____ concentration.",
+        "s": "Constant interruptions can **have a adverse effect on** concentration.",
+        "answer": "have a adverse effect on"
       },
       {
-        "p": "make a significant difference to"
+        "p": "make a significant difference to",
+        "m": "令…明顯改善",
+        "e": "difference to + 受惠者",
+        "f": "An extra lift could _____ wheelchair users.",
+        "s": "An extra lift could **make a significant difference to** wheelchair users.",
+        "answer": "make a significant difference to"
       },
       {
-        "p": "contribute to"
+        "p": "contribute to",
+        "m": "促成",
+        "e": "to 後接名詞或動名詞",
+        "f": "Long queues may _____ customer frustration.",
+        "s": "Long queues may **contribute to** customer frustration.",
+        "answer": "contribute to"
       }
     ]
   }
@@ -916,6 +1516,7 @@ function resetQuizState(){
   state.hideHighlights=false;
   state.builder={idx:0,picked:[],checked:null,solved:new Set()};
 }
+const practicePhrase=item=>item.answer||item.p;
 function shuffleTokens(phrase,seed){
   const words=phrase.trim().split(/\s+/);
   const indexed=words.map((w,i)=>({w,i}));
@@ -933,7 +1534,7 @@ function shuffleTokens(phrase,seed){
 function setHash(){ try { history.replaceState(null,'',`#lesson-${state.lesson}/${state.tab}`); } catch {} }
 function renderNav(){
   const q=state.search.trim().toLowerCase();
-  const shown=lessons.filter(x=>!q||x.title.toLowerCase().includes(q)||String(x.n).includes(q)||x.items.some(y=>y.p.toLowerCase().includes(q)));
+  const shown=lessons.filter(x=>!q||x.title.toLowerCase().includes(q)||String(x.n).includes(q)||x.items.some(y=>y.p.toLowerCase().includes(q)||y.m?.includes(q)));
   $('#lesson-nav').innerHTML=shown.map(x=>`<button type="button" class="lesson-option tone-${x.n%5} ${x.n===state.lesson?'active':''}" data-lesson="${x.n}" ${x.n===state.lesson?'aria-current="page"':''}><span>Lesson ${x.n}</span><strong>${safe(x.title)}</strong><small>${x.full?'有例句與練習':'搭配清單'}</small><span class="lesson-arrow" aria-hidden="true">↗</span></button>`).join('');
   $('#search-status').textContent=q?shown.length?`搵到 ${shown.length} 課`:'搵唔到相符課堂或搭配。試其他字詞。':'';
 }
@@ -950,10 +1551,10 @@ function renderCard(){
   $('#card-status').textContent=state.known.has(key())?'已識':'未標記';
   $('#card-front').innerHTML=state.flipped&&item.m?`<span class="meaning">${safe(item.m)}</span><span class="phrase-small">${safe(item.p)}</span><span class="frame">${safe(item.f)}</span><span class="example">${markup(item.s)}</span>`:`<span class="phrase-large">${safe(item.p)}</span>`;
   $('#card-hint').textContent=state.flipped?(item.m?'按一下返回搭配':'呢課未有解釋'):item.m?'按一下睇解釋':'呢課暫時只有搭配清單';
-  $('#flashcard').setAttribute('aria-label',state.flipped?'返回搭配':'翻開卡片');
+  $('#flashcard').setAttribute('aria-label',($('#card-front').innerText||item.p) + (state.flipped?'，返回搭配':'，翻開卡片'));
   $('#mark-card').textContent=state.known.has(key())?'取消已識':'標記已識';
 }
-function renderList(){ $('#phrase-list').innerHTML=lesson().items.map((x,i)=>`<li><span class="list-index">${i+1}</span><div><strong>${safe(x.p)}</strong>${x.m?`<p>${safe(x.m)}</p>${x.w?`<p>${markup(x.w)}</p>`:''}<details><summary>例句與用法</summary><div class="details-body"><p>${safe(x.f)}</p><blockquote>${markup(x.s)}</blockquote><p>常見錯誤：${markup(x.e)}</p></div></details>`:''}</div></li>`).join(''); }
+function renderList(){ $('#phrase-list').innerHTML=lesson().items.map((x,i)=>`<li><span class="list-index">${i+1}</span><div><strong>${safe(x.p)}</strong>${x.m?`<p>${safe(x.m)}</p>${x.w?`<p>${markup(x.w)}</p>`:''}<details><summary>例句與用法</summary><div class="details-body"><p>${safe(x.f)}</p><blockquote>${markup(x.s)}</blockquote><p>用法提示：${markup(x.e)}</p></div></details>`:''}</div></li>`).join(''); }
 
 function renderDrillMode(drill){
   const x=lesson();
@@ -1058,7 +1659,7 @@ function renderBuilderMode(){
   const x=lesson();
   const hasDrill=Boolean(structuredDrills[x.n]);
   const item=x.items[state.builder.idx];
-  const tokens=shuffleTokens(item.p,x.n*17+state.builder.idx*31);
+  const tokens=shuffleTokens(practicePhrase(item),x.n*17+state.builder.idx*31);
   const pickedSet=new Set(state.builder.picked);
   const slotClass=state.builder.checked===true?'is-correct':state.builder.checked===false?'is-wrong':'';
   return `
@@ -1066,7 +1667,7 @@ function renderBuilderMode(){
       ${hasDrill?`<div class="quiz-subtabs" role="group" aria-label="練習模式">
         <button type="button" class="quiz-subtab" data-quiz-mode="drill" aria-pressed="false">原有練習</button>
         <button type="button" class="quiz-subtab" data-quiz-mode="builder" aria-pressed="true">搭配重組 (5 題)</button>
-      </div>`:`<span class="quiz-tag">搭配重組練習 · 按本課原有搭配自動出題</span>`}
+      </div>`:`<span class="quiz-tag">語境重組 · 依照句意排列詞卡</span>`}
       <span class="quiz-score-pill" aria-live="polite">已砌啱：${state.builder.solved.size} / ${x.items.length}</span>
     </div>
     <div class="quiz-card">
@@ -1075,6 +1676,7 @@ function renderBuilderMode(){
         <button type="button" class="ghost-btn" data-action="builder-hint">提示下一字</button>
       </div>
       <p class="quiz-prompt">${item.m?`中文意思：${safe(item.m)}`:`點擊詞卡，排出第 ${x.n} 課（${safe(x.title)}）嘅正確英文搭配：`}</p>
+      ${item.answer?`<p lang="en">${safe(item.f)}</p>`:""}
       <div class="builder-slot ${slotClass}" aria-label="已選詞卡">
         ${state.builder.picked.length?state.builder.picked.map((origIdx,pos)=>{
           const tok=tokens.find(t=>t.i===origIdx);
@@ -1084,7 +1686,7 @@ function renderBuilderMode(){
       <div class="chip-bank" aria-label="可選詞卡">
         ${tokens.map(t=>`<button type="button" class="chip-btn ${pickedSet.has(t.i)?'is-used':''}" data-action="builder-pick" data-orig="${t.i}" ${pickedSet.has(t.i)?'disabled':''}>${safe(t.w)}</button>`).join('')}
       </div>
-      <p class="feedback" aria-live="polite" ${state.builder.checked!==null?`data-ok="${state.builder.checked}"`:''}>${state.builder.checked===true?`答啱咗！${safe(item.p)}`:state.builder.checked===false?`未完全啱，再調整次序或按「提示下一字」。`:''}</p>
+      <p class="feedback" aria-live="polite" ${state.builder.checked!==null?`data-ok="${state.builder.checked}"`:''}>${state.builder.checked===true?`答啱咗！${safe(practicePhrase(item))}`:state.builder.checked===false?`未完全啱，再調整次序或按「提示下一字」。`:''}</p>
       <div class="quiz-actions">
         <button type="button" class="primary" data-action="builder-check" ${!state.builder.picked.length?'disabled':''}>核對</button>
         <button type="button" class="secondary" data-action="builder-clear">清除</button>
@@ -1189,7 +1791,7 @@ $('#panel-quiz').addEventListener('click',e=>{
   else if(act==='builder-remove'){state.builder.picked.splice(Number(btn.dataset.pos),1);state.builder.checked=null;renderQuiz();}
   else if(act==='builder-clear'){state.builder.picked=[];state.builder.checked=null;renderQuiz();}
   else if(act==='builder-hint'){
-    const words=lesson().items[state.builder.idx].p.trim().split(/\s+/);
+    const words=practicePhrase(lesson().items[state.builder.idx]).trim().split(/\s+/);
     let nextPos=0;
     while(nextPos<state.builder.picked.length&&state.builder.picked[nextPos]===nextPos)nextPos++;
     if(nextPos<words.length){
@@ -1201,9 +1803,9 @@ $('#panel-quiz').addEventListener('click',e=>{
   }
   else if(act==='builder-check'){
     const item=lesson().items[state.builder.idx];
-    const words=item.p.trim().split(/\s+/);
+    const words=practicePhrase(item).trim().split(/\s+/);
     const built=state.builder.picked.map(i=>words[i]).join(' ');
-    const ok=norm(built)===norm(item.p);
+    const ok=norm(built)===norm(practicePhrase(item));
     state.builder.checked=ok;
     if(ok)state.builder.solved.add(state.builder.idx);
     renderQuiz();
@@ -1214,7 +1816,7 @@ $('#panel-quiz').addEventListener('click',e=>{
     renderQuiz();
   }
 });
-document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)||state.tab!=='cards')return;if(e.key==='ArrowLeft'){goCard(-1);}if(e.key==='ArrowRight'){goCard(1);}if(e.code==='Space'&&document.activeElement===document.body){e.preventDefault();$('#flashcard').click();}});
+document.addEventListener('keydown',e=>{if(e.target.closest?.('#daily')||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)||state.tab!=='cards')return;if(e.key==='ArrowLeft'){goCard(-1);}if(e.key==='ArrowRight'){goCard(1);}if(e.code==='Space'&&document.activeElement===document.body){e.preventDefault();$('#flashcard').click();}});
 const match=location.hash.match(/^#lesson-(\d+)\/(cards|list|quiz)$/);if(match&&lessons.some(x=>x.n===Number(match[1]))){state.lesson=Number(match[1]);state.tab=match[2];}
 const preserveAnchor=location.hash==='#lessons'||location.hash==='#review';
 resetQuizState();

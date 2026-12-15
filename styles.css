@@ -249,3 +249,12 @@ footer { border-top: 1px solid var(--color-rule); padding: var(--space-lg) 0 var
   .reading-box { padding: var(--space-md); }
   .quiz-actions button { flex: 1 1 auto; }
 }
+
+#daily {background:var(--color-surface);border:1px solid var(--color-rule);border-radius:22px;padding:clamp(18px,3vw,36px);margin:24px 0;scroll-margin-top:96px}
+#daily h2,#daily h3 {font-size:clamp(1.35rem,3vw,2rem);line-height:1.25;margin:10px 0}
+#daily p,#daily details {line-height:1.65;max-width:68ch;margin:10px 0}
+#daily button {font:inherit;font-weight:700;border:1px solid var(--color-rule);background:var(--color-paper-2);color:var(--color-ink);padding:12px 18px;border-radius:32px;margin:6px 8px 6px 0;cursor:pointer}
+#daily button:is([data-rate=start],[data-rate=show],[data-rate=good]) {background:var(--color-lime);color:#191922}
+#daily button:hover {border-color:currentColor}
+#daily summary {cursor:pointer;color:var(--color-muted)}
+#daily :focus-visible {outline:3px solid var(--color-accent);outline-offset:3px}

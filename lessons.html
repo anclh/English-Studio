@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="theme.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="revision.js" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -38,7 +39,15 @@
         <svg class="progress-sticker" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 60 30 84 18 70 42 96 50 70 58 84 82 60 70 50 95 40 70 16 82 30 58 4 50 30 42 16 18 40 30Z"/></svg>
       </section>
 
-      <div class="explore-heading" id="lessons"><div><p>揀課堂</p><h2>29 課，逐張溫習。</h2></div><label class="search-wrap"><span class="visually-hidden">搜尋課堂或搭配</span><input type="search" id="lesson-search" placeholder="搜尋課堂或搭配" autocomplete="off"></label></div>
+      <section id="daily" aria-labelledby="daily-title">
+      <p class="section-note">DAILY REVIEW · 間隔溫習</p>
+      <h2 id="daily-title">今日溫習</h2>
+      <p id="summary"></p>
+      <div id="session" aria-live="polite"></div>
+      <p id="save-warning" role="status"></p>
+      <details><summary>點樣安排溫習？</summary><p>每輪最多十張，先溫到期同容易忘記嘅搭配，再加未學嘅詞。已標記識嘅詞排最後。答啱後相隔 1、3、7、14、30、60 日再溫。揀「未記熟」會重設進度，十分鐘後再試。紀錄只儲存喺呢個瀏覽器，唔會改動已識標記。</p></details>
+    </section>
+    <div class="explore-heading" id="lessons"><div><p>揀課堂</p><h2>29 課，逐張溫習。</h2></div><label class="search-wrap"><span class="visually-hidden">搜尋課堂或搭配</span><input type="search" id="lesson-search" placeholder="搜尋課堂或搭配" autocomplete="off"></label></div>
       <p class="search-status" id="search-status" aria-live="polite"></p>
 
       <section class="workspace" aria-label="溫習工作枱">
@@ -74,7 +83,7 @@
           </section>
         </div>
       </section>
-      <p class="source-note"><a href="reading-library.html">第 29 課配套精讀</a> · 課堂內容來源：Collocation-bank 第 1–28 課及原創第 29 課，共 145 個課堂搭配項目（部分搭配跨課重複）。第 1–24 課只有索引；第 25–27 課已補回原文，第 28 課保留原有解釋及小練習。第 25 課原文與舊索引不同，現以原文為準。已識標記儲存喺呢個瀏覽器。</p>
+      <p class="source-note"><a href="reading-library.html">第 29 課配套精讀</a> · 課堂內容來源：Collocation-bank 第 1–28 課及原創第 29 課，共 145 個課堂搭配項目（部分搭配跨課重複）。第 1–24 課按原有索引新增原創解釋、例句同語境重組練習；第 25–27 課已補回原文，第 28 課保留原有解釋及小練習。第 25 課原文與舊索引不同，現以原文為準。已識標記儲存喺呢個瀏覽器。</p>
     </main>
     <nav class="mobile-dock" aria-label="主要分頁"><a href="index.html"><span aria-hidden="true">⌂</span>首頁</a><button type="button" data-go="lessons"><span aria-hidden="true">▦</span>課堂</button><button type="button" data-go="review"><span aria-hidden="true">◉</span>翻卡</button><button type="button" data-go="quiz"><span aria-hidden="true">✎</span>練習</button></nav>
     <footer>English Studio <span>英文學習工作枱 / Preview</span></footer>
