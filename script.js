@@ -1,5 +1,49 @@
 const lessons = [
   {
+  "n": 29,
+  "title": "Evaluating Evidence",
+  "date": "2026-12-15",
+  "full": true,
+  "items": [
+    {
+      "p": "draw a distinction between",
+      "m": "分清兩者嘅分別",
+      "f": "draw a distinction between + A and B",
+      "s": "We need to draw a distinction between visits and visitors.",
+      "e": "between A or B → between A and B"
+    },
+    {
+      "p": "take into account",
+      "m": "考慮到",
+      "f": "take into account + a factor",
+      "s": "The timetable should take into account the needs of shift workers.",
+      "e": "take in account → take into account"
+    },
+    {
+      "p": "cast doubt on",
+      "m": "令人質疑",
+      "f": "cast doubt on + a claim",
+      "s": "Missing records cast doubt on the accuracy of the estimate.",
+      "e": "cast doubt to → cast doubt on"
+    },
+    {
+      "p": "attribute the increase to",
+      "m": "將升幅歸因於",
+      "f": "attribute the increase to + a possible cause",
+      "s": "It is too early to attribute the increase to cheaper fares.",
+      "e": "attribute the increase on → attribute the increase to"
+    },
+    {
+      "p": "weigh the benefits against",
+      "m": "權衡好處同代價",
+      "f": "weigh the benefits against + the costs",
+      "s": "Councillors must weigh the benefits against the cost of extra staff.",
+      "e": "weigh the benefits with → weigh the benefits against"
+    }
+  ],
+  "reading": "At 8.55 pm, Mei closes her textbook and walks to the bus stop. Until last month, the library shut at seven, ten minutes before her shift ended. Asked whether the new hours have made a difference, she points to the three chapters she has finished this week.\n\nThe branch manager has a different answer ready. In the first month of a trial extending weekday opening hours to nine, the library recorded 1,200 evening visits after seven. “That’s 1,200 extra visits,” he tells the district committee.\n\nOne committee member asks for the figures for the whole day. Monthly visits rose from 10,000 to 10,300. Visits before seven fell by 900. Those numbers **cast doubt on** the manager’s claim. We need to **draw a distinction between** a visit made later and a visit that would never have happened under the old timetable.\n\nEven the gain of 300 deserves a closer look. The trial coincided with the start of the exam season. Any fair comparison must **take into account** the rush for study space. Before we **attribute the increase to** longer hours, we could check whether a similar branch that still closes at seven saw the same rise.\n\nSuppose it did. Would that settle the matter? Mei used to squeeze her reading into a single Saturday visit. She now comes on Wednesday instead. In the monthly figures, that change is worth exactly zero.\n\nTo **weigh the benefits against** the cost of staffing the desk, the committee needs to know what those evening hours buy. For the next month, it could ask a sample of readers one question as they leave: “If we’d closed at seven tonight, where would you have studied?” A quiet room at home and a crowded bus are very different answers."
+},
+  {
     "n": 28,
     "date": "2026-12-14",
     "title": "Solutions and Measures",
@@ -757,6 +801,57 @@ const markup=v=>safe(v).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(
 const norm=v=>String(v??'').trim().toLowerCase().replace(/[.。]+$/,'').replace(/\s+/g,' ');
 
 const structuredDrills={
+  29:{
+  "lead": "第 29 課 · 用數據評估試行計劃。完成三題，再讀圖書館個案。",
+  "a": {
+    "prompt": "The missing receipts could ________ the reliability of the figures.",
+    "bank": [
+      "draw a distinction between",
+      "take into account",
+      "cast doubt on",
+      "attribute the increase to",
+      "weigh the benefits against"
+    ],
+    "answer": "cast doubt on"
+  },
+  "b": {
+    "prompt": "We should weigh the benefits (against / with) the cost.",
+    "options": [
+      "against",
+      "with"
+    ],
+    "answer": "against"
+  },
+  "c": {
+    "prompt": "改錯：We must take in account the exam season.",
+    "prefill": "We must take in account the exam season.",
+    "answer": "We must take into account the exam season.",
+    "accept": [
+      "We must take into account the exam season.",
+      "take into account",
+      "We must take the exam season into account."
+    ],
+    "note": "兩種語序都得，但要用 into。"
+  },
+  "tasks": [
+    {
+      "type": "open",
+      "q": "1. How can 1,200 evening visits produce a net gain of only 300?",
+      "a": "Visits before seven fell by 900, offsetting most of the evening total."
+    },
+    {
+      "type": "open",
+      "q": "2. Why compare the trial branch with another library?",
+      "a": "A similar branch with unchanged hours helps estimate how much demand might have risen during exam season anyway."
+    },
+    {
+      "type": "tf",
+      "q": "3. True / False: Mei now makes more weekly visits.",
+      "answer": "False",
+      "a": "False. She moved her one visit from Saturday to Wednesday."
+    }
+  ]
+},
   28:{
     lead:'第 28 課原有 Mini Drill：可點詞庫或自行輸入，逐題即時核對。',
     a:{prompt:'The government should ________ ________ ________ ________ online lending platforms to protect borrowers.',answer:'impose stricter regulations on',bank:['impose stricter regulations on','step up efforts to','strike a balance between','launch a targeted campaign','ensure strict compliance with']},
@@ -799,7 +894,7 @@ const structuredDrills={
 };
 
 const state={
-  lesson:28,index:0,flipped:false,tab:'cards',known:new Set(),search:'',
+  lesson:29,index:0,flipped:false,tab:'cards',known:new Set(),search:'',
   quizMode:'drill',
   drillAnswers:{a:'',b:'',c:''},
   drillChecked:{a:null,b:null,c:null},

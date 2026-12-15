@@ -4,11 +4,12 @@ Static HTML/CSS/JS review app. Open `index.html` directly; no build or backend i
 
 ## Included material
 
-- Lessons 1–28: five entries each, 140 lesson entries in total. Some phrases repeat across lessons.
+- Lessons 1–29: five entries each, 145 lesson entries in total. Some phrases repeat across lessons.
 - Lessons 1–24: index phrases only; explanations and exercises were not available.
 - Lessons 25–27: source explanations, examples, Mini Drills, readings and answer keys. Exercises use answer disclosure for self-checking.
 - Lesson 28: explanations, examples and the interactive three-question Mini Drill. Its original reading passage is not included.
-- Article Dissector (2 guides): close-reading guides for *The Guardian* editorial on extending human embryo research (`reading-embryo-research.html`) and Eduardo Porter's Guardian article on AI and income inequality (`reading-ai-inequality.html`), indexed on `reading.html` and linked from the home page and main navigation. Original articles are linked from each reading page.
+- Lesson 29: Evaluating Evidence, with an original fictional library case, interactive drill and reading tasks.
+- Article Dissector (3 guides): the original library essay (reading-library.html) and two close-reading guides for *The Guardian* editorial on extending human embryo research (`reading-embryo-research.html`) and Eduardo Porter's Guardian article on AI and income inequality (`reading-ai-inequality.html`), indexed on `reading.html` and linked from the home page and main navigation. Original Guardian articles are linked from each reading page.
 
 Lesson 25's recovered source differs from the earlier index. Its recovered phrases take precedence; saved “known” marks for that lesson reset once.
 
